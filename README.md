@@ -71,7 +71,7 @@ Although a busy station has five times as many machines, **a single failure at a
 
 **KioskGuard AI** is a strictly read-only, evidence-grounded incident investigation agent built to sit beside distributed self-service ticketing and recharge networks. Instead of waiting for an engineer to dig manually through alerts, logs, configs, and version histories—or letting a noisy alert pull attention away from a commuter bottleneck—the agent handles the full **Observe → Detect → Investigate → Diagnose** loop automatically.
 
-[guide/network.png]
+![Metro ticketing and recharge architecture](guide/network.png)
 
 ### What the solution actually does end to end
 
@@ -125,9 +125,9 @@ We used [historical Delhi Metro equipment figures and public card guidance](CRED
 <details>
 <summary>See the two recharge investigations on the dashboard</summary>
 
-[guide/smart-card.png]
+![Case 21 — Smart card recharge investigation](guide/smart-card.png)
 
-[guide/ncmc.png]
+![Case 1 — NCMC card provider investigation](guide/ncmc.png)
 
 </details>
 
@@ -149,7 +149,7 @@ At **Station 17**, all five recharge machines completed transactions (`734` atte
 
 The replay holds demand fixed; it does not predict passengers switching queues or abandoning the station. No machine is taken offline.
 
-[guide/queue.png]
+![Case 2 — Passenger impact and queue replay](guide/queue.png)
 
 ### Scenario B: Silent payment outage with zero long queues ([Case 15](outputs/15.json))
 
@@ -166,15 +166,15 @@ Nobody waited longer than one minute in **Case 15**, yet **653 confirmed payment
 
 **₹22,460** is flagged for human reconciliation. Final financial loss and unique commuter count cannot be determined from these records alone.
 
-[guide/payment.png]
+![Case 15 — Silent payment outage](guide/payment.png)
 
-[guide/timing.png]
+![Case 15 — Incident timeline](guide/timing.png)
 
 ### Scenario C: Honest uncertainty under missing evidence
 
 Select **Case 15 → Hide audit records → Investigate**. KioskGuard AI keeps priority **High** (653 paid tickets still missing), lowers diagnosis confidence to **Low**, and reports **Cause still unknown** rather than fabricating a root cause. Restore **All evidence** to re-run with complete records.
 
-[guide/uncertain.png]
+![Case 15 — Missing evidence and low confidence](guide/uncertain.png)
 
 ### Scenario D: False-alarm suppression ([Case 23](outputs/23.json))
 

@@ -19,6 +19,13 @@ def run():
             b=json.loads((ROOT/'outputs'/('%02d.json'%n)).read_text())
             assert a['summary']==b['summary'] and a['impact']==b['impact']
             assert a['review']==b['review']
+            c=a['trace'][2]['result']['continuity']
+            assert c==b['trace'][2]['result']['continuity']
+            assert c['attempts']==a['impact']['attempts']
+            assert sum(x['wait_seconds'] for x in c['pools'])==a['impact']['total_wait_s']
+            from capacity import replay
+            assert replay([(0,90),(1,5)],1)['over_minute']==1
+            assert replay([(0,90),(1,5)],0)['unserved']==2
             assert a['review']['applied'] is False and a['review']['decision']=='Pending engineer review'
             assert all(t['check'] for t in a['review']['findings'])
             assert 'FAKE_ONLY' not in json.dumps(a)

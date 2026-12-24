@@ -1,6 +1,7 @@
 """KioskGuard L1. Read-only investigation over aggregate, typed evidence."""
 from pathlib import Path
 import time, re, json, duckdb, operator, statistics, argparse
+from capacity import assess
 from review import review
 from planner import select, MODEL
 
@@ -215,6 +216,10 @@ def investigate(db,day,hosted=False,omit=None,policy='adaptive'):
     else:verdict='Healthy window'
     priority='High' if affected[1]>=10 or B[9]>=100 or B[7]>=100 else 'Moderate' if groups or B[3]>60 else 'Unknown' if gaps else 'None'
     confidence='Low' if gaps else 'Moderate' if any(f['confidence']=='Moderate' for f in findings) or verdict=='Demand pressure' else 'High'
+    capacity=assess(db,lo,hi)
+    queue_record=next(t for t in trace if t['tool']=='queues')
+    queue_record['result']['continuity']=capacity
+    queue_record['purpose']+=' Replay queues with fewer available machines.'
     handoff=review(verdict,impact,findings,gaps,omit)
     usage.update(ms=round((time.perf_counter()-started)*1000,2),tools=len(trace))
     return dict(day=day,review=handoff,incident_id='KG-%03d'%day,signal=initial[:1],verdict=verdict,priority=priority,confidence=confidence,

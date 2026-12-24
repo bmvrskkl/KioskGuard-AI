@@ -1,42 +1,79 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'">
-<title>KioskGuard | Incident desk</title>
+<title>KioskGuard | Metro ticket investigations</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#102f35;font:16px/1.45 system-ui,sans-serif}
-header{background:#102f35;color:white}header>div,main{max-width:1230px;padding:17px 28px;margin:auto}header>div,.row,nav,.metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header b{font-size:24px;letter-spacing:-1px}header i{color:#a5f0c4;font-style:normal}header small{margin-left:auto;color:#afe6d4}
-small,label{font:bold 12px/1.55 monospace;text-transform:uppercase;letter-spacing:1px;color:#057261}
-button,select{cursor:pointer;background:white;color:inherit;border:1px solid #bdcfc9;border-radius:8px;font:600 14px system-ui;padding:10px 14px}
-button:hover,button.on{background:#caf0d9}button.go{background:#006756;color:white}button:disabled{opacity:.6}h1,h2,h3,p{margin:0 0 10px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:23px}h3{font-size:17px}
-nav{gap:4px;margin:15px 0}nav button{background:transparent;border-color:transparent}
-article,.metrics{background:white;border:1px solid #dce5dc;border-radius:14px;padding:20px 23px;margin-bottom:13px}
-.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.metrics{justify-content:space-between}.metrics strong{display:block;font-size:27px;letter-spacing:-1px}.muted,footer{color:#52686c}
-footer{font-size:13px}pre{background:#f4f6f3;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;font-size:14px}
-.line,details{border-top:1px solid #dde6e2;padding:10px 0}summary{cursor:pointer}.tag{font:bold 13px monospace;color:#075c4e;display:inline-block;margin:3px 1px;padding:5px 7px;border-radius:5px;background:#def3e5}.hot{background:#ffe1c7;color:#92340d}
-.track{height:11px;background:#e9eee9;border-radius:5px;margin:5px 0 16px}.fill{background:#db6a34;height:100%;border-radius:5px}.info{background:#e0f1e9;color:#164e44;padding:11px 14px;border-radius:8px;margin:12px 0 0}
-#state{font-size:14px;margin-top:10px}#save{margin-left:auto}table{width:100%;text-align:left;border-spacing:0}th,td{padding:8px;border-bottom:1px solid #e2e8e3}
-@media(max-width:830px){.grid{display:block}main{padding:13px}.metrics strong{font-size:22px}article{overflow:auto}header small{margin:0}}
-body{font-size:15px;background:#f3f6f5}main,header>div{max-width:1180px;padding:12px 24px}header b{font-size:22px}nav{margin:9px 0;border-bottom:1px solid #cbdcd6;padding-bottom:8px}nav button,button,select{padding:8px 12px}nav button{font-weight:600}.intro{padding:15px 22px;border-left:4px solid #08765f}h1{font-size:clamp(22px,2.2vw,31px);margin:7px 0 2px;line-height:1.19}.status,.pair,.links,.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.status{font-size:13px;font-weight:650}.status span,.status b{background:#edf3f1;border-radius:5px;padding:3px 9px}.status b{color:white;background:#195355}.pair{justify-content:space-between}.grid{grid-template-columns:1.8fr 1fr}.grid article{padding:15px 20px;margin-bottom:8px;min-width:0}.grid h3{margin:4px 0;font-size:19px}.grid p{margin-bottom:8px}.path{gap:5px;margin:8px 0}.path span{font-size:13px;font-weight:650;border-radius:6px;padding:5px 7px}.path i{font-style:normal;color:#5a6c69}.ok{color:#06604c;background:#e2f6ed}.bad,.notice{color:#902510;background:#fff0e8}.hint,#state{font-size:13px;color:#455f60}.notice{border-radius:6px;margin:7px 0 0;padding:6px 9px}.next{border-left:3px solid #008266;padding:9px 12px;margin-top:11px;background:#eef8f4}.ref{font-size:12px;padding:5px 8px}.ref span{font-size:11px;color:#52706e}.links{gap:5px;font-size:13px;margin:3px 0 10px}.boundary{background:#143a3f;color:white;padding:12px 17px;border-radius:9px}.boundary b{color:#adf4d8}.limits{padding:10px 3px;font-size:14px}.grid details{margin-top:12px;font-size:14px}.track{margin:4px 0 11px;height:8px}.grid strong{font-size:20px;margin-right:8px}details[open] summary{margin-bottom:10px}summary{font-weight:600}#state{margin-top:7px}button:focus-visible,summary:focus-visible{outline:3px solid #da7310}article{overflow:auto}@media(max-width:830px){main,header>div{padding:11px}.row{gap:6px}nav button{padding:7px}#save{margin-left:0}header small{font-size:10px}.grid{display:block}.intro,.grid article{padding:13px}.status{gap:4px}nav{gap:1px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#152d46;font:16px/1.48 system-ui,sans-serif}
+header{background:#102940;color:white}.wrap,main{max-width:1180px;margin:auto;padding:16px 24px}.wrap,.row,.pair,nav,.line,.path,.tags{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:23px;letter-spacing:-.9px}.logo span{color:#65e4c0}.wrap small{margin-left:auto;color:#bbd4e0}
+small,.hint,#state,footer{color:#516984;font-size:14px}h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(24px,2.2vw,33px);letter-spacing:-.9px;line-height:1.2}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:17px}button,select{font:600 14px system-ui;color:inherit;background:white;border:1px solid #b7c8d6;border-radius:9px;cursor:pointer;padding:11px 14px;max-width:100%}
+button:hover,summary:hover{background:#e1f2f4}button:disabled{opacity:.6}button:focus-visible,summary:focus-visible{outline:3px solid #ea8927}
+#run{background:#087463;color:white;border-color:#087463}#save{margin-left:auto}#state{margin:9px 0 6px}
+nav{border-bottom:1px solid #cddbe7;gap:4px;margin-bottom:16px}nav button{border:none;border-radius:0;background:none;padding:12px 14px;border-bottom:3px solid transparent}
+nav [aria-pressed=true]{color:#006954;border-color:#00866f}
+article,.hero,.box{padding:20px 23px;border:1px solid #dae3ec;background:white;border-radius:15px;margin-bottom:13px;min-width:0}
+.hero{background:#173951;color:white;border:none}.hero p{color:#d7e6ef;margin-bottom:0}
+.tags{gap:7px;margin-bottom:10px}.tags b,.pill{border-radius:6px;font-size:13px;padding:4px 9px;background:#e5f0fb;color:#185289;display:inline-block}
+.tags b:first-child,.yes{background:#d7f7eb;color:#00614d}.warn{background:#ffe8d6;color:#8a3900}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}.path{gap:5px;margin:12px 0 5px}.path b{font-size:13px;padding:5px 8px;border-radius:6px}
+.next{background:#e7f6f1;color:#125047;padding:12px 15px;border-radius:10px;margin-top:14px}
+.pair{justify-content:space-between;gap:6px}.track{background:#e7edf4;border-radius:5px;margin:5px 0 14px;height:9px}.track div{background:#d86529;height:100%;border-radius:5px}
+details,.line{border-top:1px solid #dee7ef;padding:12px 0}summary{font-weight:650;cursor:pointer}details[open]>summary{margin-bottom:10px}
+.ref{padding:6px 10px;font-size:13px;color:#145994;border-color:#cadae9;margin:3px 3px 3px 0}
+footer{margin:12px 0;border-top:1px solid #cddbe7;padding-top:12px}footer b{color:#096856}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:15px;font-size:14px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e7f0fa;color:#1d5690;font-weight:800;font-size:19px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:15px;padding:9px 0;border-top:1px solid #dae3ec}
+.step details{padding:3px 0;border:none;font-size:14px;color:#42617e}.step summary{font-weight:500}.step p{margin:4px 0}
+.step:last-child .num{background:#087463;color:white}.step .pair b{font-size:17px}.line>div{flex:1;min-width:160px}.line p{margin:2px 0}
+.stat{flex:1;min-width:145px;background:#f1f6fa;padding:13px;border-radius:10px}.stat b{display:block;font-size:24px}#out .row{margin:12px 0}
+@media(max-width:780px){main,.wrap{padding:12px}.wrap small,#save{margin:0}.grid{display:block}nav button{padding:8px}nav,.row{gap:6px}.hero,article,.box{padding:15px}.step{gap:9px}.pair{font-size:14px}select#day{width:100%}.wrap{gap:5px 12px}}
 </style>
-<header><div><b>◉ &nbsp; Kiosk<i>Guard</i></b> &nbsp; Incident desk <small>Level 1 &nbsp; / &nbsp; Read only &nbsp; / &nbsp; Synthetic network</small></div></header>
-<main><div class="row"><label for="day">Case</label><select id="day"></select><select id="omit" aria-label="Withhold evidence"><option value="">All evidence</option><option value="audit">Withhold audit</option><option value="config">Withhold config</option><option value="runtime">Withhold metrics</option></select><button id="run" class="go">Investigate →</button><button id="save">Save report · JSON ↓</button></div>
-<div id="state" role="status"></div><nav></nav><div id="out"></div>
-<footer>288 simulated stations · 1,170 ticket machines · 1,130 recharge machines · 36 sampled windows · no operational changes</footer></main>
+<header><div class="wrap"><div class="logo">◉ Kiosk<span>Guard</span></div>Metro ticket investigations<small>Simulated network · Read-only access</small></div></header>
+<main><div class="row"><select id="day" aria-label="Choose a case"></select><select id="omit" aria-label="Choose available evidence"><option value="">All evidence</option><option value="audit">Hide audit records</option><option value="config">Hide service settings</option><option value="runtime">Hide performance data</option></select><button id="run">Investigate →</button><button id="save" title="Download a structured JSON file">Download report ↓</button></div>
+<div id="state" role="status"></div><nav aria-label="Investigation views"></nav><div id="out"></div>
+<footer><b>Engineers make the final decision.</b> KioskGuard only reads records and suggests checks. No service changes or refunds are made.<br>288 simulated stations · 1,170 ticket machines · 1,130 recharge machines · 36 half-hour samples</footer></main>
 <script>
 const samples=/*DATA*/, el=id=>document.getElementById(id), live=location.protocol==='http:'&&location.hostname==='127.0.0.1'
 const fmt=n=>n.toLocaleString('en-IN'), art=x=>'<article>'+x+'</article>', tag=(x,y)=>'<span class="tag '+(y?'hot':'')+'">'+x+'</span>',metric=(n,t)=>'<div><strong>'+n+'</strong><small>'+t+'</small></div>'
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const stages={interface:'Kiosk screen',fare:'Fare calculation',card_read:'Reading a travel card',issuer:'Card provider',payment:'Payment',qr_writer:'Creating a ticket code',qr_reader:'Reading a ticket code',print:'Ticket printing',card_write:'Updating a card',ack:'Confirming a card update',sync:'Sharing records',queue_AVM:'Recharge queue',queue_TVM:'Ticket queue'}
+const causes={Schema:'Data formats do not match',Pipeline:'Work is stuck in a queue',Transformation:'Wrong amount calculation','Cloud availability':'Service provider errors',Access:'Expired access credentials','API quota':'Too many requests at once','Resource pressure':'Overloaded equipment','Data quality':'Duplicate records',Application:'Possible software defect',Unresolved:'Cause still unknown'}
+const sources={alerts:'Initial alerts',sessions:'Transaction outcomes',queues:'Waiting times',events:'Errors and delays',peer_trace:'Station comparison',audit:'Audit records',config:'Service settings',runtime:'System performance',execution:'Software activity',changes:'Version history',deploy:'Release checks'}
+const explain={open:'Still possible',supported:'Evidence supports this',incomplete:'Missing records',contradicted:'Ruled out by this test'}
+const stage=k=>stages[k]||'Other service',daytime=t=>t.replace(/^D0?(\d+) /,'Day $1 at '), group=g=>'Station group '+g.zone, nameCase=x=>'Case '+x.day+' · '+(x.signal.length?stage(x.signal[0].service):'Scheduled check')
+const src=id=>r.trace.find(x=>x.ref===id),link=id=>'<button class="ref" data-ref="'+id+'">'+sources[src(id).tool]+' ›</button>'
+const join=(list,fn)=>list.map(fn).join(''),info=t=>'<div class="hint">'+t+'</div>',details=(name,body)=>'<details><summary>'+name+'</summary>'+body+'</details>',pair=(x,y)=>'<div class="pair"><span>'+x+'</span><b>'+y+'</b></div>',stat=(x,y)=>'<div class="stat"><b>'+x+'</b>'+y+'</div>'
+const pretty=t=>escapeText(t).replaceAll('QR ticket','ticket').replaceAll('QR data','ticket data').replaceAll('component diff','comparison of software versions').replaceAll('transaction trace','record of the transaction steps')
+const title=x=>x.impact.paid_no_qr?fmt(x.impact.paid_no_qr)+' payments went through, but no tickets were issued':pretty(x.review.headline)
+function urgency(x){return x.priority==='None'?'No urgent action':x.priority==='Unknown'?'Urgency unclear':x.priority+' priority'}
+function brief(t){
+ let x=t.result,v=x.values
+ if(v&&Object.keys(v).length===0)return 'No usable measurements were available from this source.'
+ switch(t.tool){
+ case 'alerts':return fmt(x.groups)+' alert groups. '+x.duplicates+' duplicate alerts grouped.'
+ case 'sessions':return fmt(x.attempts)+' attempts, '+fmt(x.paid_no_qr)+' payments without a ticket and '+fmt(x.unverified_card)+' unconfirmed card updates.'
+ case 'queues':return 'Arrivals peaked at '+fmt(x.peak_per_min)+' per minute. The typical minute had '+fmt(x.median_per_min)+'.'
+ case 'events':return fmt(x.affected)+' attempts had an error or delay across '+x.stations+' stations.'
+ case 'peer_trace':return stage(x.service)+' had errors or delays on '+fmt(x.attempts)+' attempts in '+group(x).toLowerCase()+'.'
+ case 'changes':return x.changes.length?'Version '+x.changes[0][1]+' changed to version '+x.changes[0][2]+' before the problem.':'No matching earlier change was found.'
+ }
+ const terms={denied_requests:'Denied requests',invalid_amounts:'Invalid amounts',rejected_rows:'Rejected records',throttles:'Requests limited',repeated_ids:'Repeated identifiers',exceptions:'Software errors',upstream_503:'Service unavailable responses',scheduler_stalls:'Tasks stalled',idle_consumers:'Idle workers',provider_error_pct:'Provider errors (%)',backlog:'Waiting tasks',requests_per_s:'Requests per second',utilization_pct:'Capacity used (%)',old_build:'Previous release',new_build:'New release',failed_canaries:'Failed trial checks',emitted_version:'Format sent',accepted_version:'Format accepted',configured_workers:'Workers assigned',expected_scale:'Expected multiplier',applied_scale:'Actual multiplier',capacity_rps:'Allowed requests per second'}
+ if(t.tool==='audit'&&v.rejected_rows>0&&['denied_requests','invalid_amounts','throttles','repeated_ids'].every(k=>v[k]===0))return fmt(v.rejected_rows)+' records were rejected. The audit found no access denials, invalid amounts, duplicate identifiers or request limits being hit.'
+ if(t.tool==='execution'&&['exceptions','idle_consumers','scheduler_stalls','upstream_503'].every(k=>v[k]===0))return 'The software reported no program errors, stalled tasks, idle workers or unavailable services in these checks.'
+ if(v&&v.emitted_version!=null&&v.accepted_version!=null&&v.emitted_version!==v.accepted_version)return 'One service sent version '+v.emitted_version+' of the data. The next service expected version '+v.accepted_version+'.'
+ return Object.entries(v||{}).filter(([k])=>terms[k]).sort((a,b)=>b[1]-a[1]).map(([k,n])=>terms[k]+' · '+fmt(n)).join(' / ')||'See the measurements below.'
+}
+
 let r=null
-for(let x of samples)el('day').add(new Option(x.incident_id,x.day))
+for(let x of samples)el('day').add(new Option(nameCase(x),x.day))
 el('day').value='15'
 function item(){return samples.find(s=>s.day===Number(el('day').value))}
 function load(){
  r=item();el("save").disabled=false;el('omit').value='';el('omit').hidden=!live;el('run').hidden=!live
- el('state').textContent=(live?'Saved run • click Investigate to query DuckDB again':'Offline review • saved DuckDB results • run start.py for fresh queries')+'   /   '+signal()
+ el('state').textContent=(live?'Saved result · Click Investigate for a fresh check':'Saved results · Open the local app to investigate again')+'   /   '+signal()
  view(0)
 }
-function signal(){let a=r.signal[0];return a?'First alert · '+a.time+' · Station '+a.station+' · '+(stageName[a.service]||a.service):'Scheduled review'}
+function signal(){let a=r.signal[0];return a?'First alert · '+daytime(a.time)+' · Station '+a.station+' · '+stage(a.service):'Scheduled review'}
 el('day').onchange=load
 el('omit').onchange=()=>{el('save').disabled=true;el('state').textContent='Previous result shown. Click Investigate to use the new evidence setting.'}
 el('run').onclick=async()=>{
@@ -46,83 +83,112 @@ el('run').onclick=async()=>{
   let res=await fetch('/case/'+el('day').value+'?omit='+el('omit').value,{cache:'no-store'})
   if(!res.ok)throw Error()
   r=await res.json();view(0)
-  el('save').disabled=false;el('state').textContent='Fresh local run · '+r.usage.ms+' ms · '+signal()
+  el('save').disabled=false;el('state').textContent='Fresh local run · '+r.usage.ms+' milliseconds · '+signal()
  }catch{el('state').textContent='Query failed. Showing previous result. Check local server.'}
  finally{el('run').disabled=false;el('day').disabled=false;el('omit').disabled=false}
 }
 el('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));link.download=r.incident_id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
-for(let [i,t] of ['Diagnosis','Hypotheses','Evidence','Timeline','Passenger impact','Priority queue','Usage'].entries()){
+for(let [i,t] of ['What happened?','Possible causes','Evidence','Timeline','Passenger impact','All cases','How it ran'].entries()){
  let b=document.createElement('button');b.textContent=t;b.onclick=()=>view(i);document.querySelector('nav').append(b)
 }
-const stageName={interface:'Screen',fare:'Fare',card_read:'Read card',issuer:'Card provider',payment:'Payment',qr_writer:'Create QR data',qr_reader:'Read QR data',print:'Print ticket',card_write:'Update card',ack:'Confirm update',sync:'Sync',queue_AVM:'Recharge queue',queue_TVM:'Ticket queue'}
-const names={alerts:'Alerts',sessions:'Payment outcomes',queues:'Queues',events:'Station errors & delays',peer_trace:'Transaction & zones',audit:'Audit records',config:'Service settings',runtime:'Performance',execution:'Execution logs',changes:'Version history',deploy:'Release checks'}
-const label=x=>names[x]||x
-function link(ref){
- const t=r.trace.find(t=>t.ref===ref)
- return '<button class="ref" data-ref="'+ref+'">'+label(t.tool)+' <span>'+ref+'</span></button>'
-}
-function overview(){
- const a=r.impact, d=r.review, q=r.trace[2].result, affected=r.trace[3].result.top_stations
- let header='<div class="status"><b>'+r.verdict+'</b><span>'+(r.priority==='None'?'No priority assigned':'Priority · '+r.priority)+'</span><span>Confidence · '+r.confidence+'</span></div>'
- let title='<h1>'+escapeText(d.headline)+'</h1>'
- let scope=fmt(a.attempts)+' attempts reviewed'
- if(a.stations) scope+=' &nbsp; / &nbsp; '+a.stations+' stations with errors or delays'
- if(a.review_inr)scope+=' &nbsp; / &nbsp; ₹'+fmt(a.review_inr)+' to review (loss unconfirmed)'
- if(a.waited_over_60s)scope+=' &nbsp; / &nbsp; '+fmt(a.waited_over_60s)+' waits over 60 s'
- let detail='<div class="muted">'+scope+'</div>'
- if(d.withheld)detail+='<p class="notice">Test mode · '+label(d.withheld)+' withheld. Other evidence is still available.</p>'
- let blocks=d.findings.map((item,i)=>{
-  let f=r.findings[i],trace=f?r.trace.find(x=>x.ref===f.refs[1]).result:null
-  let issue=f?item.stage+' · Zone '+item.zone+' / '+f.domain:'Service check'
-  let route='',right=''
-  if(trace){
-   route='<div class="path">'+trace.observed_path.map(x=>{
-    let fail=x.observed!=='ok', slow=x.ms>2000,issue=fail||slow
-    return '<span class="'+(issue?'bad':'ok')+'">'+(issue?'! ':'✓ ')+(stageName[x.stage]||x.stage)+(issue?' · '+(fail?x.observed:'slow'):'')+'</span>'
-   }).join('<i>→</i>')+'</div><div class="hint">Recorded steps for sample '+trace.sample_tx+' · Later steps at risk include '+f.downstream_risk.toLowerCase()+'.</div>'
-   right='<small>How widespread?</small><h3>'+item.stage+' across zones</h3>'
-   for(const p of trace.peers){
-    let pct=p.total?100*p.breaches/p.total:0
-    right+='<div class="pair"><span>'+(p.group==='affected zone'?'Zone '+item.zone:'Other zones')+'</span><b>'+fmt(p.breaches)+' / '+fmt(p.total)+' · '+pct.toFixed(1)+'%</b></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div>'
-   }
-   right+='<div class="hint">Errors or delays among attempts reaching this step.</div>'
-   if(affected.length)right+='<details><summary>Most affected stations · all steps</summary>'+affected.map(s=>'<div class="pair"><span>Station '+s.station+'</span><b>'+s.attempts+' attempts</b></div>').join('')+'</details>'
-  }else{
-   right='<small>Demand across stations</small><h3>Arrivals per minute</h3>'+metric(fmt(q.peak_per_min),'Peak')+metric(fmt(q.median_per_min),'Median')+metric(a.worst_wait_s+' s','Longest wait')
+function summary(){
+ let a=r.impact,d=r.review
+ let h='<section class="hero"><div class="tags"><b>'+r.verdict+'</b><b>'+urgency(r)+'</b><b>'+r.confidence+' confidence in diagnosis</b></div><h1>'+title(r)+'</h1><p>'+fmt(a.attempts)+' attempts checked · '+a.stations+' stations with errors or delays'+(a.review_inr?' · ₹'+fmt(a.review_inr)+' under review. Actual loss unknown.':'')+'</p></section>'
+ if(d.withheld)h+='<p class="pill warn">Test mode · '+sources[d.withheld]+' hidden from this investigation</p>'
+ h+=join(d.findings,(item,i)=>{
+  let g=r.findings[i],t=g&&src(g.refs[1]).result,q=r.trace[2].result
+  let why=item.reason,check=item.check
+  if(g?.domain==='Schema'){
+   let setting=g.refs.map(src).find(x=>x.tool==='config')
+   if(setting)why=brief(setting)+' The records were rejected.'
+   check='Check when the format changed and whether both services accept the same version. Review the payments without tickets.'
   }
-  let left='<small>What the evidence shows</small><h3>'+issue+'</h3><p>'+item.reason+'</p>'+route+
-  '<div class="next"><b>Suggested check for the engineer</b><div>'+item.check+'</div></div>'
-  let evidence=[...new Set([...d.refs,...item.refs])]
-  return '<div class="grid">'+art(left)+art(right)+'</div><div class="links"><b>Verify</b> '+evidence.map(link).join(' ')+'</div>'
- }).join('')
- return '<article class="intro">'+header+title+detail+'</article>'+blocks+
- '<div class="boundary"><b>Awaiting engineer review</b> · '+d.boundary+'</div>'+
- '<details class="limits"><summary>Severity rules, missing evidence and limits</summary><p>'+r.priority_rule+'</p>'+[...r.missing,...r.flags,...r.limitations].map(t=>'<p>'+escapeText(t)+'</p>').join('')+'</details>'
+  if(g?.domain==='Unresolved'&&d.withheld)check='Restore access to the hidden evidence and check again. The failure is visible, but we cannot yet explain why.'
+  let route=t?'<div class="path">'+join(t.observed_path,x=>{
+   let bad=x.observed!=='ok'||x.ms>2000
+   return '<b class="'+(bad?'warn':'yes')+'">'+(bad?'! ':'✓ ')+({interface:'Screen',fare:'Fare',qr_writer:'Code created',qr_reader:'Code check'}[x.stage]||stage(x.stage))+(bad?' · '+(x.observed==='ok'?'slow':x.observed):'')+'</b>'
+  })+'</div>'+info('Example transaction '+t.sample_tx+' · Later steps at risk include '+g.downstream_risk.toLowerCase().replace('synchronization','record sharing')+'.'):''
+  let left='<h2>'+(g?causes[g.domain]:'What we found')+'</h2><p>'+pretty(why)+'</p>'+route+'<div class="next"><b>What should the engineer check?</b><div>'+pretty(check)+'</div></div>'
+  let right=t?'<h2>Where did it happen?</h2><p>'+stage(g.component)+' · '+group(g)+'</p>'+join(t.peers,p=>{
+   let pct=100*p.breaches/p.total
+   return pair(p.group==='affected zone'?group(g):'Other groups',fmt(p.breaches)+' of '+fmt(p.total)+' · '+pct.toFixed(1)+'%')+'<div class="track"><div style="width:'+pct+'%"></div></div>'
+  })+info('Share of attempts that failed or slowed down at this step. Stations are grouped by the software they share.')+details('Most affected stations across all steps',join(r.trace[3].result.top_stations,s=>pair('Station '+s.station,s.attempts+' attempts'))):'<h2>How busy was it?</h2>'+pair('Peak arrivals per minute',fmt(q.peak_per_min))+pair('Typical arrivals per minute',fmt(q.median_per_min))+pair('Longest wait',a.worst_wait_s+' seconds')+pair('Waits over one minute',fmt(a.waited_over_60s))
+  return '<div class="grid">'+art(left)+art(right)+'</div><div><b>Check the records </b>'+join([...new Set([...d.refs,...item.refs])],link)+'</div>'
+ })
+ return h+'<button id="impactLink" style="margin:10px 0;background:#087463;color:white">See queues and test fewer machines →</button>'+details('How we set priorities and what is still unknown','<p>High priority means at least 10 stations affected, 100 payments without tickets, or 100 waits over one minute. Confidence tells you how strongly the records support the diagnosis.</p>'+join([...r.missing,...r.limitations],x=>'<p>'+pretty(x)+'</p>'))
 }
-
+function reasoning(){
+ if(!r.findings.length)return art('<h1>Why this conclusion?</h1><p>'+r.review.findings[0].reason+'</p>'+join(r.trace,t=>'<div class="line">'+link(t.ref)+brief(t)+'</div>'))
+ return join(r.findings,g=>{
+ let left=Object.keys(g.history[0].states).length
+ let intro='<h2>'+stage(g.component)+' · '+group(g)+'</h2><h1>'+causes[g.domain]+'</h1><p>'+pretty(r.review.findings[r.findings.indexOf(g)].reason)+'</p>'
+ return art(intro+join(g.history,(step,i)=>{
+   let entries=Object.entries(step.states),remaining=entries.filter(x=>x[1]!=='contradicted').length
+   let removed=left-remaining
+   let supported=entries.filter(x=>x[1]==='supported')
+   let final=i===g.history.length-1
+   let text=i===0?left+' possible causes to check':(removed?removed+' ruled out · ':'')+remaining+(remaining===1?' possibility remains':' possibilities remain')
+   if(final&&g.domain!=='Unresolved')text='Evidence supports one cause'
+   else if(final)text='The cause is still uncertain'
+   let changed=entries.filter(([k,v])=>!i||v!==g.history[i-1].states[k]).map(([k,v])=>'<div>'+causes[k]+' — '+explain[v]+'</div>').join('')
+   left=remaining
+   return '<div class="step"><div class="num">'+(final?(g.domain==='Unresolved'?'?':'✓'):remaining)+'</div><div>'+pair('<b>'+text+'</b>',link(step.after))+'<p>'+brief(src(step.after))+'</p>'+details(i?'See what changed':'See all possible causes',changed||'This check left the same possibilities open.')+'</div></div>'
+ })+info('Each circle counts the possibilities left after a check. A single possibility still needs supporting evidence.')+join(g.refs.filter(k=>src(k).tool==='changes'),k=>'<p>'+link(k)+' '+brief(src(k))+'</p>'))
+ })
+}
+function eventText(e){
+ if(e.event.endsWith('snapshot'))return sources[src(e.ref).tool]+' recorded'
+ if(e.event.includes('breach'))return 'First recorded problem · '+stage(src(e.ref).result.service)
+ return e.event==='First grouped alert'?'First alert raised':'Software version changed'
+}
+function stationLabel(p){return 'Station '+p.station+' · '+(p.kind==='TVM'?'Ticket sales':'Card recharge')}
+function impactPanel(){
+ const a=r.impact, c=r.trace[2].result.continuity
+ if(!c||!c.pools.length||c.attempts!==a.attempts)return art('<h2>We need more station records to estimate waiting times.</h2>')
+ return '<section class="hero"><h1>How did the service hold up?</h1><p>Across the network in 30 minutes · '+fmt(a.attempts)+' attempts · '+fmt(a.waited_over_60s)+' waits over a minute · '+fmt(a.paid_no_qr)+' payments without tickets · '+fmt(a.unverified_card)+' unconfirmed card updates · '+fmt(a.unknown_payment)+' unclear payments</p></section>'+
+ art('<div class="pair"><h2>What happened at one station?</h2><select id="station" aria-label="Select a station and service">'+join(c.pools,(p,i)=>'<option value="'+i+'">'+stationLabel(p)+'</option>')+'</select></div>'+info('First we show the service with the most incomplete or uncertain transactions. Long waits break ties.')+'<div id="localStats"></div>')+
+ art('<h2>Where should staff look first?</h2>'+join(c.pools.slice(0,5),(p,i)=>'<div class="line"><button data-pool="'+i+'">'+stationLabel(p)+'</button><div>'+p.exceptions+' incomplete or uncertain</div><div>'+p.over_minute+' waits over a minute</div><div>₹'+fmt(p.review_inr)+' under review</div></div>')+info('This ranking compares recorded attempts. One person can try more than once. Amounts for review are not confirmed losses.')+link('E2')+link('E3'))
+}
+function showStation(){
+ const p=r.trace[2].result.continuity.pools[Number(el('station').value)]
+ let h='<div class="row">'+stat(p.attempts,'Attempts')+stat(p.exceptions,'Incomplete or uncertain')+stat(p.devices_with_completion+' of '+p.machines,'Machines with a success')+stat(p.over_minute,'Waits over a minute')+'</div>'
+ h+=info('A machine that worked once may have failed later. We cannot infer how many are working right now.')
+ if(p.scenarios.length){
+  h+='<div class="pair" style="margin:16px 0 8px"><h2>What if a machine goes offline?</h2><select id="loss" aria-label="Machines unavailable">'+join(p.scenarios,(m,i)=>'<option value="'+i+'">'+(i+1)+' fewer '+(i?'machines':'machine')+'</option>')+'</select></div><div id="estimate"></div>'
+ }else h+='<p>Recorded waits could not be reproduced. No forecast is shown.</p>'
+ el('localStats').innerHTML=h
+ if(el('loss')){el('loss').onchange=estimate;estimate()}
+ function estimate(){
+  const m=p.scenarios[Number(el('loss').value)]
+  const drop=Math.round(100*(p.machines-m.machines)/p.machines)
+  let h='<span class="pill warn">What-if estimate · '+drop+'% fewer machine slots</span><div class="row">'+stat(m.machines+' of '+p.machines,'Machines remaining')+stat(m.unserved?m.unserved:m.over_minute-p.over_minute,m.unserved?'Attempts left unserved':'Extra waits over a minute')+stat(m.peak_queue,'Peak queue (was '+p.peak_queue+')')+stat(m.unserved?'Unknown':fmt(Math.round((m.wait_seconds-p.wait_seconds)/60*10)/10),'Extra minutes across all waits')+'</div>'
+  let advice=m.unserved?'No machines would remain for this service. Check staffed alternatives immediately.':m.over_minute>p.over_minute?'Check whether staff can help the extra queue. Confirm which machines still work before redirecting anyone.':p.exceptions?'Check incomplete transactions first. Moving to another machine may not help if both share the same software.':'Check the actual queue before redirecting passengers.'
+  h+=info('The same 30 minutes are replayed with fewer machines. Arrivals and service times stay fixed. People queue for the next free machine at this station. No extra retries or travel to other stations are assumed.')+'<div class="next"><b>For the engineer and station team</b> · '+advice+'</div>'
+  el('estimate').innerHTML=h
+ }
+}
 function view(i){
- document.querySelectorAll('nav button').forEach((b,j)=>b.className=i===j?'on':'')
- let a=r.impact, q=r.trace[2].result, h='',f=r.findings[0],demand=r.verdict==='Demand pressure'
- if(i===0)h=overview()
- if(i===1)h=r.findings.map(g=>art('<h2>'+g.component+' · Zone '+g.zone+'</h2>'+g.history.map(x=>'<div class="line"><b>After '+label(r.trace.find(t=>t.ref===x.after).tool)+' · '+x.after+'</b> &nbsp; '+Object.entries(x.states).filter(([k,v])=>v!=='contradicted').map(([k,v])=>tag(k+' · '+v,v==='supported')).join(' ')+'<br><span class="muted">Contradicted · '+Object.entries(x.states).filter(([k,v])=>v==='contradicted').map(([k])=>k).join(', ')+'</span></div>').join(''))).join('')||art(r.summary)
- if(i===2)h=art('<h2>Evidence trail</h2><p>Open a source to see the measurements used in the diagnosis.</p>'+r.trace.map(x=>'<details id="ref-'+x.ref+'"><summary><b>'+label(x.tool)+' &nbsp; '+x.ref+'</b> &nbsp; '+x.purpose+'</summary><pre>'+escapeText(JSON.stringify(x.result,null,2))+'</pre></details>').join(''))
- if(i===3)h=art('<h2>Recorded event times</h2>'+r.timeline.map(x=>'<div class="line">'+tag(x.time)+' &nbsp; '+x.event+' &nbsp; '+tag(x.ref)+'</div>').join('')+'<p>Retrospective analysis includes snapshots recorded after the alert.</p>')
- if(i===4)h='<div class="metrics">'+metric(fmt(a.attempts),'Attempts')+metric(fmt(a.worst_wait_s)+' s','Worst wait')+metric(a.p95_s+' s','P95 wait')+metric(fmt(a.waited_over_60s),'Waits over 60 s')+'</div>'+art('<h2>Longest waits by station and pool · E3</h2><table><tr><th>Station</th><th>Pool</th><th>Arrivals</th><th>Peak queue</th><th>Max wait</th></tr>'+q.top_queues.map(x=>'<tr><td>'+x.station+'</td><td>'+x.pool+'</td><td>'+x.arrivals+'</td><td>'+x.max_waiting+'</td><td>'+x.max_wait_s+' s</td></tr>').join('')+'</table><p>'+r.priority_rule+'</p><p>Waits include normal congestion. Queue data covers arrivals within each 30-minute sample.</p>')
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ let a=r.impact,q=r.trace[2].result,h=''
+ if(i===0)h=summary()
+ if(i===1)h=reasoning()
+ if(i===2)h=art('<h1>What did the agent check?</h1><p>Open any record to inspect the exact measurements behind the report.</p>'+join(r.trace,t=>'<details id="ref-'+t.ref+'"><summary>'+sources[t.tool]+' · Record '+t.ref.slice(1)+'</summary><p>'+brief(t)+'</p>'+info(t.purpose)+'<pre>'+escapeText(JSON.stringify(t.tool==='queues'?{...t.result,continuity:'See Passenger impact or download the report for all station calculations.'}:t.result,null,2))+'</pre></details>'))
+ if(i===3)h=art('<h1>When did it happen?</h1><p>Simulated time. Some records arrived after the first alert.</p>'+(join(r.timeline,t=>'<div class="line"><b>'+daytime(t.time)+'</b><div>'+eventText(t)+'</div>'+link(t.ref)+'</div>')||'No incident times were recorded.'))
+ if(i===4)h=impactPanel()
  if(i===5){
  const rank=x=>({High:3,Moderate:2,Unknown:1,None:0}[x.priority]||0)
- h=art('<h2>Saved windows · priority, then waits over 60 seconds</h2><table><tr><th>Open</th><th>Priority</th><th>Finding</th><th>Long waits</th><th>Breaches</th></tr>'+[...samples].sort((x,y)=>rank(y)-rank(x)||y.impact.waited_over_60s-x.impact.waited_over_60s||y.impact.affected_attempts-x.impact.affected_attempts).map(x=>'<tr><td><button data-day="'+x.day+'">'+x.incident_id+'</button></td><td>'+x.priority+'</td><td>'+(x.findings.map(g=>g.domain).join(' + ')||x.verdict)+'</td><td>'+x.impact.waited_over_60s+'</td><td>'+x.impact.affected_attempts+'</td></tr>').join('')+'</table>')
+ h=art('<h1>Which cases need attention first?</h1><p>Saved investigations ordered by urgency, then by long waits and errors. Open a case to inspect its records.</p>'+join([...samples].sort((x,y)=>rank(y)-rank(x)||y.impact.waited_over_60s-x.impact.waited_over_60s||y.impact.affected_attempts-x.impact.affected_attempts),x=>'<div class="line"><button data-day="'+x.day+'">Case '+x.day+' →</button><div>'+title(x)+'</div><b>'+urgency(x)+'</b></div>'))
  }
- if(i===6)h=art('<h2>Usage & safeguards</h2><pre>'+escapeText(JSON.stringify(r.usage,null,2))+'</pre><p>'+(r.flags.join(' ')||'No suspect text flagged.')+'</p>Only numeric observations and approved labels enter the diagnosis. No operational writes.')
+ if(i===6)h=art('<h1>How did the investigation run?</h1><p>The agent compares records and tests possible causes using local rules. It chooses which records to read next based on what remains unexplained.</p><div class="row">'+stat(r.usage.tools,'Evidence checks')+stat(r.usage.ms+' milliseconds','Time spent investigating')+stat(r.usage.model_attempts,'External model requests')+'</div><p>Only the selected period was investigated. The duration excludes database setup and page loading.</p>'+join(r.flags,x=>'<p>'+pretty(x)+'</p>')+details('Technical details and case number','<p>'+r.incident_id+' means KioskGuard case '+r.day+'. The downloaded report uses JSON, a structured text format.</p><pre>'+escapeText(JSON.stringify(r.usage,null,2))+'</pre>'))
  el('out').innerHTML=h
- el('out').querySelectorAll('button[data-ref]').forEach(b=>b.onclick=()=>{
-  const ref=b.dataset.ref
-  view(2)
-  const node=el('ref-'+ref)
-  node.open=true
-  node.querySelector('summary').focus()
-  node.scrollIntoView({block:'center'})
- })
- el('out').querySelectorAll('button[data-day]').forEach(b=>b.onclick=()=>{el('day').value=b.dataset.day;load();scrollTo(0,0)})
+ if(el('station')){
+   showStation()
+   el('station').onchange=showStation
+   document.querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>{el('station').value=b.dataset.pool;showStation();el('station').scrollIntoView({block:'center'})})
+ }
+ if(el('impactLink'))el('impactLink').onclick=()=>{view(4);scrollTo(0,0)}
+ el('out').querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{view(2);let t=el('ref-'+b.dataset.ref);t.open=true;t.querySelector('summary').focus();t.scrollIntoView({block:'center'})})
+ el('out').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{el('day').value=b.dataset.day;load();scrollTo(0,0)})
 }
 load()
 </script></html>

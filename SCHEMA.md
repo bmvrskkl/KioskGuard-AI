@@ -39,3 +39,8 @@ Use the example or create a new DuckDB file with the same schema and a fresh day
 
 ## Engineer review
 The top-level review object carries headline, observations, evidence references, per-group descriptions and suggested manual checks, any deliberately withheld source, decision status and applied=false. It is produced by review.py from the investigator's results. Findings and history in the main report retain the technical detail. In the events evidence result, top_stations ranks up to five stations by distinct attempts with an error or a step taking more than two seconds. This is a window-wide view. Per-stage peer rates use only attempts reaching that step.
+
+## Service continuity
+The queues trace (E3) includes continuity.pools for station and device type. TVM sells tickets. AVM covers both types of card recharge. Exceptions count incomplete or uncertain attempts. Devices with a completion measure evidence of past success only. The queue replay in capacity.py starts empty, orders arrivals by second and transaction ID, and assigns each to the earliest free device. It keeps every measured occupancy time fixed. Peak queue counts waiting attempts excluding those already in service. Time totals include the entire wait of arrivals in the sample.
+
+If the full machine replay matches the measured total wait and count of waits over one minute, the report includes one and two fewer machine scenarios where possible. With no machines available all arrivals are unserved and wait duration is unknown. These estimates describe the same demand over a 30-minute window. They do not infer outages, future demand, retries, ticket revenue lost or movement across stations.

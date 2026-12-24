@@ -2,12 +2,12 @@
 KioskGuard symbolic search v2.0 • Python 3.12 • DuckDB 1.4.4 • generator seed 20261224
 
 ## Reported offline experiment
-One benchmark run in a Linux cloud workspace, alternating policy order per day and sharing one read-only connection. Clock measured inside investigate, excluding setup, server, simulator, rendering, scoring and export. Maximum two DuckDB threads. 512 MB database memory setting. Highest sampled process peak RSS was 307,244 KiB for the shared run. Per-window results in outputs/comparison.csv.
+One benchmark run in a Linux cloud workspace, alternating policy order per day and sharing one read-only connection. Clock measured inside investigate, excluding setup, server, simulator, rendering, scoring and export. Maximum two DuckDB threads. 512 MB database memory setting. Highest sampled process peak RSS was 338,060 KiB for the shared run. Per-window results in outputs/comparison.csv.
 
 |Policy|Windows|Exact verdict and sorted domain matches|Tool reads|Total investigation time|Median|
 |---|---:|---:|---:|---:|---:|
-|Adaptive|36|36|300|7,654.67 ms|158.715 ms|
-|Fixed full sweep|36|36|356|6,638.01 ms|174.315 ms|
+|Adaptive|36|36|300|15,475.12 ms|404.565 ms|
+|Fixed full sweep|36|36|356|14,282.44 ms|380.420 ms|
 
 Each trace ID represents one logical evidence tool, potentially backed by multiple SQL queries. Both policies use the same predicates, statistical estimates and stopping criteria for unsupported claims. The fixed policy opens all five snapshot sources per group. The 56-read reduction is 15.7% of the fixed total. Timing is illustrative. No human comparison or independent field accuracy was measured. Exact agreement includes expected abstention, not 36 independently proven causes. Comparing seeded simulator outcomes to the rules is a regression check and may overestimate generalisation.
 
@@ -18,3 +18,5 @@ Each trace ID represents one logical evidence tool, potentially backed by multip
 
 ## Additional evaluation
 An independent rerun of the same simulator at lighter volume (seed 5729, 108,000 attempts, 36 windows) matched 34 of 36 for each policy. Both mismatches were simulated rush periods with zero measured wait. The evaluator labels the planned surge while the agent requires an observed wait over 60 seconds and a burst in arrivals. Those two windows were marked healthy. This is a limitation of comparing planned load with measured disruption. The two policies together made 656 logical reads, with zero model calls and tokens. This is separate from the main experiment. See outputs/lighter.csv. The adaptive policy used fewer logical reads but took longer in this run. No speed advantage is claimed.
+
+Queue evidence includes two additional local queries per investigation for machine inventory and arrival records. The timing includes the replay calculations. There are no additional external calls.

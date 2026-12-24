@@ -1,0 +1,494 @@
+{
+  "day": 7,
+  "review": {
+    "headline": "543 card updates without confirmation",
+    "observations": [
+      "543 card updates without confirmation"
+    ],
+    "refs": [
+      "E2",
+      "E4"
+    ],
+    "findings": [
+      {
+        "stage": "Confirm update",
+        "zone": 4,
+        "reason": "A new release failed trial checks and the application reported errors. A software defect is possible.",
+        "check": "Compare the failed trial with the last working release and review the relevant code changes.",
+        "refs": [
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "confidence": "Moderate"
+      }
+    ],
+    "withheld": null,
+    "decision": "Pending engineer review",
+    "applied": false,
+    "boundary": "The engineer decides what to do next. No change has been made."
+  },
+  "incident_id": "KG-007",
+  "signal": [
+    {
+      "station": 5,
+      "service": "ack",
+      "time": "D07 12:10:00",
+      "breaches": 15
+    }
+  ],
+  "verdict": "Technical incident",
+  "priority": "High",
+  "confidence": "Moderate",
+  "priority_rule": "High at 10 affected stations, 100 paid issue failures or 100 waits over 60 s. Other breaches moderate. [E2\u2013E4]",
+  "impact": {
+    "attempts": 27778,
+    "distinct_attempts": 27778,
+    "active_devices": 2300,
+    "worst_wait_s": 29,
+    "mean_wait_s": 0.02,
+    "p95_s": 0,
+    "total_wait_s": 528,
+    "waited_over_60s": 0,
+    "unknown_payment": 0,
+    "paid_no_qr": 0,
+    "unverified_card": 543,
+    "review_inr": 108600,
+    "first_arrival": 561600,
+    "long_service": 0,
+    "affected_attempts": 543,
+    "stations": 40,
+    "devices": 151,
+    "failed_or_uncertain": 543
+  },
+  "first_observed": "ack",
+  "summary": "Application at ack [E4, E5, E6, E7, E8, E9]",
+  "findings": [
+    {
+      "component": "ack",
+      "zone": 4,
+      "onset": 561945,
+      "attempts": 543,
+      "device_count": 151,
+      "station_count": 40,
+      "domain": "Application",
+      "explanation": "A new build has failing canaries and runtime exceptions. A code regression is plausible.",
+      "confidence": "Moderate",
+      "refs": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "sample_path": [
+        "interface",
+        "card_read",
+        "payment",
+        "card_write",
+        "ack"
+      ],
+      "downstream_risk": "Card verification and synchronization",
+      "history": [
+        {
+          "after": "E5",
+          "states": {
+            "Schema": "open",
+            "Pipeline": "open",
+            "Transformation": "open",
+            "Cloud availability": "open",
+            "Access": "open",
+            "API quota": "open",
+            "Resource pressure": "open",
+            "Data quality": "open",
+            "Application": "open"
+          }
+        },
+        {
+          "after": "E6",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "open",
+            "Transformation": "contradicted",
+            "Cloud availability": "open",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "open",
+            "Data quality": "contradicted",
+            "Application": "open"
+          }
+        },
+        {
+          "after": "E7",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "contradicted",
+            "Transformation": "contradicted",
+            "Cloud availability": "contradicted",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "contradicted",
+            "Data quality": "contradicted",
+            "Application": "open"
+          }
+        },
+        {
+          "after": "E8",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "contradicted",
+            "Transformation": "contradicted",
+            "Cloud availability": "contradicted",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "contradicted",
+            "Data quality": "contradicted",
+            "Application": "supported"
+          }
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "flags": [],
+  "trace": [
+    {
+      "ref": "E1",
+      "tool": "alerts",
+      "purpose": "Merge identical station, time and service alerts. Discard note contents.",
+      "result": {
+        "groups": 109,
+        "duplicates": 0,
+        "examples": [
+          {
+            "station": 5,
+            "service": "ack",
+            "time": "D07 12:10:00",
+            "breaches": 15
+          },
+          {
+            "station": 12,
+            "service": "ack",
+            "time": "D07 12:10:00",
+            "breaches": 5
+          },
+          {
+            "station": 26,
+            "service": "ack",
+            "time": "D07 12:10:00",
+            "breaches": 3
+          },
+          {
+            "station": 33,
+            "service": "ack",
+            "time": "D07 12:10:00",
+            "breaches": 3
+          },
+          {
+            "station": 40,
+            "service": "ack",
+            "time": "D07 12:10:00",
+            "breaches": 10
+          }
+        ],
+        "notes_suppressed": 1
+      }
+    },
+    {
+      "ref": "E2",
+      "tool": "sessions",
+      "purpose": "Measure passenger burden and reconcile attempt statuses. Review value is not loss.",
+      "result": {
+        "attempts": 27778,
+        "distinct_attempts": 27778,
+        "active_devices": 2300,
+        "worst_wait_s": 29,
+        "mean_wait_s": 0.02,
+        "p95_s": 0,
+        "total_wait_s": 528,
+        "waited_over_60s": 0,
+        "unknown_payment": 0,
+        "paid_no_qr": 0,
+        "unverified_card": 543,
+        "review_inr": 108600,
+        "first_arrival": 561600
+      }
+    },
+    {
+      "ref": "E3",
+      "tool": "queues",
+      "purpose": "Compare arrival bursts with a robust baseline and queue depth.",
+      "result": {
+        "baseline_median_s": 23.0,
+        "baseline_p95_s": 31,
+        "baseline_n": 3733,
+        "long_service_s": 47.0,
+        "long_service_count": 0,
+        "peak_per_min": 1003,
+        "median_per_min": 923.5,
+        "top_queues": [
+          {
+            "station": 13,
+            "pool": "AVM",
+            "max_wait_s": 29,
+            "max_waiting": 1,
+            "arrivals": 13
+          },
+          {
+            "station": 2,
+            "pool": "AVM",
+            "max_wait_s": 22,
+            "max_waiting": 1,
+            "arrivals": 22
+          },
+          {
+            "station": 7,
+            "pool": "AVM",
+            "max_wait_s": 20,
+            "max_waiting": 1,
+            "arrivals": 19
+          },
+          {
+            "station": 15,
+            "pool": "AVM",
+            "max_wait_s": 20,
+            "max_waiting": 2,
+            "arrivals": 49
+          },
+          {
+            "station": 4,
+            "pool": "AVM",
+            "max_wait_s": 14,
+            "max_waiting": 1,
+            "arrivals": 72
+          }
+        ]
+      }
+    },
+    {
+      "ref": "E4",
+      "tool": "events",
+      "purpose": "Separate distinct error and latency clusters. Deduplicate attempts across stages.",
+      "result": {
+        "groups": 1,
+        "event_attempts": 27778,
+        "affected": 543,
+        "stations": 40,
+        "devices": 151,
+        "top_stations": [
+          {
+            "station": 215,
+            "attempts": 36
+          },
+          {
+            "station": 5,
+            "attempts": 34
+          },
+          {
+            "station": 47,
+            "attempts": 33
+          },
+          {
+            "station": 131,
+            "attempts": 33
+          },
+          {
+            "station": 89,
+            "attempts": 30
+          }
+        ]
+      }
+    },
+    {
+      "ref": "E5",
+      "tool": "peer_trace",
+      "purpose": "Trace an affected attempt and compare the same stage across zones.",
+      "result": {
+        "zone": 4,
+        "service": "ack",
+        "first": 561945,
+        "last": 562749,
+        "attempts": 543,
+        "stations": 40,
+        "devices": 151,
+        "sample_tx": 166742,
+        "observed_path": [
+          {
+            "stage": "interface",
+            "seq": 1,
+            "ms": 84,
+            "observed": "ok"
+          },
+          {
+            "stage": "card_read",
+            "seq": 2,
+            "ms": 124,
+            "observed": "ok"
+          },
+          {
+            "stage": "payment",
+            "seq": 3,
+            "ms": 174,
+            "observed": "ok"
+          },
+          {
+            "stage": "card_write",
+            "seq": 4,
+            "ms": 260,
+            "observed": "ok"
+          },
+          {
+            "stage": "ack",
+            "seq": 5,
+            "ms": 2800,
+            "observed": "missing"
+          }
+        ],
+        "maximum_ms": 2800,
+        "peers": [
+          {
+            "group": "affected zone",
+            "total": 1970,
+            "breaches": 543
+          },
+          {
+            "group": "other zones",
+            "total": 11870,
+            "breaches": 0
+          }
+        ],
+        "joins": {
+          "rows": 543,
+          "missing_receipts": 0,
+          "gateway_errors": 0,
+          "missing_checks": 0
+        }
+      }
+    },
+    {
+      "ref": "E6",
+      "tool": "audit",
+      "purpose": "Highest weighted coverage of open hypotheses",
+      "result": {
+        "zone": 4,
+        "service": "ack",
+        "values": {
+          "denied_requests": 0,
+          "invalid_amounts": 0,
+          "rejected_rows": 0,
+          "repeated_ids": 0,
+          "throttles": 0
+        },
+        "excluded": 0,
+        "earliest": 562837,
+        "latest": 562837
+      }
+    },
+    {
+      "ref": "E7",
+      "tool": "execution",
+      "purpose": "Highest weighted coverage of open hypotheses",
+      "result": {
+        "zone": 4,
+        "service": "ack",
+        "values": {
+          "exceptions": 543,
+          "idle_consumers": 0,
+          "scheduler_stalls": 0,
+          "upstream_503": 0
+        },
+        "excluded": 0,
+        "earliest": 562837,
+        "latest": 562837
+      }
+    },
+    {
+      "ref": "E8",
+      "tool": "deploy",
+      "purpose": "Highest weighted coverage of open hypotheses",
+      "result": {
+        "zone": 4,
+        "service": "ack",
+        "values": {
+          "failed_canaries": 3,
+          "new_build": 5,
+          "old_build": 4
+        },
+        "excluded": 0,
+        "earliest": 561926,
+        "latest": 561926
+      }
+    },
+    {
+      "ref": "E9",
+      "tool": "changes",
+      "purpose": "Check for a version change before the observed breach.",
+      "result": {
+        "zone": 4,
+        "changes": [
+          [
+            561926,
+            4,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "second": 561926,
+      "time": "D07 12:05:26",
+      "event": "deploy snapshot",
+      "ref": "E8"
+    },
+    {
+      "second": 561926,
+      "time": "D07 12:05:26",
+      "event": "Revision changed",
+      "ref": "E9"
+    },
+    {
+      "second": 561945,
+      "time": "D07 12:05:45",
+      "event": "ack first observed breach",
+      "ref": "E5"
+    },
+    {
+      "second": 562200,
+      "time": "D07 12:10:00",
+      "event": "First grouped alert",
+      "ref": "E1"
+    },
+    {
+      "second": 562837,
+      "time": "D07 12:20:37",
+      "event": "audit snapshot",
+      "ref": "E6"
+    },
+    {
+      "second": 562837,
+      "time": "D07 12:20:37",
+      "event": "execution snapshot",
+      "ref": "E7"
+    }
+  ],
+  "limitations": [
+    "Retrospective sampled interval. Timing and co-occurrence alone cannot establish physical cause.",
+    "Attempts are not unique passengers. Wait time includes normal congestion. Review value is not loss."
+  ],
+  "usage": {
+    "model": "KG symbolic search 2.0",
+    "model_attempts": 0,
+    "model_responses": 0,
+    "tokens": 0,
+    "strategy": "adaptive",
+    "local_plans": 3,
+    "ms": 167.68,
+    "tools": 9
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 20261224,
+  "mode": "mixed",
+  "days": 36,
+  "rows": {
+    "stations": 288,
+    "devices": 2300,
+    "probes": 812,
+    "changes": 55,
+    "calendar": 36,
+    "notes": 36,
+    "events": 6467540,
+    "gateway": 1000000,
+    "payments": 1000000,
+    "fulfilments": 997396,
+    "sessions": 1000000,
+    "observations": 6233284,
+    "queues": 424004,
+    "alerts": 3951
+  },
+  "duckdb": "1.4.4"
+}

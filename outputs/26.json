@@ -1,0 +1,195 @@
+{
+  "day": 26,
+  "review": {
+    "headline": "The alert has no matching service failure",
+    "observations": [],
+    "refs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "findings": [
+      {
+        "stage": "Service review",
+        "zone": null,
+        "reason": "No corresponding error or long queue was found in this sample.",
+        "check": "Check the alert time and threshold against the transaction records.",
+        "refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ]
+      }
+    ],
+    "withheld": null,
+    "decision": "Pending engineer review",
+    "applied": false,
+    "boundary": "The engineer decides what to do next. No change has been made."
+  },
+  "incident_id": "KG-026",
+  "signal": [
+    {
+      "station": 1,
+      "service": "payment",
+      "time": "D26 18:05:00",
+      "breaches": 1
+    }
+  ],
+  "verdict": "False alarm",
+  "priority": "None",
+  "confidence": "High",
+  "priority_rule": "High at 10 affected stations, 100 paid issue failures or 100 waits over 60 s. Other breaches moderate. [E2\u2013E4]",
+  "impact": {
+    "attempts": 27778,
+    "distinct_attempts": 27778,
+    "active_devices": 2300,
+    "worst_wait_s": 20,
+    "mean_wait_s": 0.02,
+    "p95_s": 0,
+    "total_wait_s": 523,
+    "waited_over_60s": 0,
+    "unknown_payment": 0,
+    "paid_no_qr": 0,
+    "unverified_card": 0,
+    "review_inr": 0,
+    "first_arrival": 2224800,
+    "long_service": 0,
+    "affected_attempts": 0,
+    "stations": 0,
+    "devices": 0,
+    "failed_or_uncertain": 0
+  },
+  "first_observed": null,
+  "summary": "False alarm [E1\u2013E4]",
+  "findings": [],
+  "missing": [],
+  "flags": [],
+  "trace": [
+    {
+      "ref": "E1",
+      "tool": "alerts",
+      "purpose": "Merge identical station, time and service alerts. Discard note contents.",
+      "result": {
+        "groups": 1,
+        "duplicates": 0,
+        "examples": [
+          {
+            "station": 1,
+            "service": "payment",
+            "time": "D26 18:05:00",
+            "breaches": 1
+          }
+        ],
+        "notes_suppressed": 1
+      }
+    },
+    {
+      "ref": "E2",
+      "tool": "sessions",
+      "purpose": "Measure passenger burden and reconcile attempt statuses. Review value is not loss.",
+      "result": {
+        "attempts": 27778,
+        "distinct_attempts": 27778,
+        "active_devices": 2300,
+        "worst_wait_s": 20,
+        "mean_wait_s": 0.02,
+        "p95_s": 0,
+        "total_wait_s": 523,
+        "waited_over_60s": 0,
+        "unknown_payment": 0,
+        "paid_no_qr": 0,
+        "unverified_card": 0,
+        "review_inr": 0,
+        "first_arrival": 2224800
+      }
+    },
+    {
+      "ref": "E3",
+      "tool": "queues",
+      "purpose": "Compare arrival bursts with a robust baseline and queue depth.",
+      "result": {
+        "baseline_median_s": 23.0,
+        "baseline_p95_s": 31,
+        "baseline_n": 3710,
+        "long_service_s": 47.0,
+        "long_service_count": 0,
+        "peak_per_min": 984,
+        "median_per_min": 921.5,
+        "top_queues": [
+          {
+            "station": 181,
+            "pool": "AVM",
+            "max_wait_s": 20,
+            "max_waiting": 1,
+            "arrivals": 14
+          },
+          {
+            "station": 1,
+            "pool": "AVM",
+            "max_wait_s": 18,
+            "max_waiting": 1,
+            "arrivals": 18
+          },
+          {
+            "station": 49,
+            "pool": "AVM",
+            "max_wait_s": 16,
+            "max_waiting": 1,
+            "arrivals": 17
+          },
+          {
+            "station": 241,
+            "pool": "TVM",
+            "max_wait_s": 16,
+            "max_waiting": 2,
+            "arrivals": 22
+          },
+          {
+            "station": 205,
+            "pool": "TVM",
+            "max_wait_s": 15,
+            "max_waiting": 1,
+            "arrivals": 16
+          }
+        ]
+      }
+    },
+    {
+      "ref": "E4",
+      "tool": "events",
+      "purpose": "Separate distinct error and latency clusters. Deduplicate attempts across stages.",
+      "result": {
+        "groups": 0,
+        "event_attempts": 27778,
+        "affected": 0,
+        "stations": 0,
+        "devices": 0,
+        "top_stations": []
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "second": 2225100,
+      "time": "D26 18:05:00",
+      "event": "First grouped alert",
+      "ref": "E1"
+    }
+  ],
+  "limitations": [
+    "Retrospective sampled interval. Timing and co-occurrence alone cannot establish physical cause.",
+    "Attempts are not unique passengers. Wait time includes normal congestion. Review value is not loss."
+  ],
+  "usage": {
+    "model": "KG symbolic search 2.0",
+    "model_attempts": 0,
+    "model_responses": 0,
+    "tokens": 0,
+    "strategy": "adaptive",
+    "local_plans": 0,
+    "ms": 29.08,
+    "tools": 4
+  }
+}

@@ -1,0 +1,320 @@
+[
+  {
+    "day": 1,
+    "condition": "access",
+    "from_s": 29315,
+    "until_s": 30091,
+    "zones": {
+      "5": "access"
+    }
+  },
+  {
+    "day": 2,
+    "condition": "rush",
+    "from_s": 151599,
+    "until_s": 152285,
+    "zones": {}
+  },
+  {
+    "day": 3,
+    "condition": "build",
+    "from_s": 202151,
+    "until_s": 202886,
+    "zones": {
+      "0": "build"
+    }
+  },
+  {
+    "day": 4,
+    "condition": "twin",
+    "from_s": 324381,
+    "until_s": 325100,
+    "zones": {
+      "2": "contract",
+      "3": "cpu"
+    }
+  },
+  {
+    "day": 5,
+    "condition": "duplicate",
+    "from_s": 374765,
+    "until_s": 375484,
+    "zones": {
+      "3": "duplicate"
+    }
+  },
+  {
+    "day": 6,
+    "condition": "limit",
+    "from_s": 475528,
+    "until_s": 476315,
+    "zones": {
+      "6": "limit"
+    }
+  },
+  {
+    "day": 7,
+    "condition": "build",
+    "from_s": 561941,
+    "until_s": 562747,
+    "zones": {
+      "4": "build"
+    }
+  },
+  {
+    "day": 8,
+    "condition": "transform",
+    "from_s": 670049,
+    "until_s": 670872,
+    "zones": {
+      "3": "transform"
+    }
+  },
+  {
+    "day": 9,
+    "condition": "access",
+    "from_s": 720462,
+    "until_s": 721021,
+    "zones": {
+      "0": "access"
+    }
+  },
+  {
+    "day": 10,
+    "condition": "build",
+    "from_s": 842848,
+    "until_s": 843570,
+    "zones": {
+      "0": "build"
+    }
+  },
+  {
+    "day": 11,
+    "condition": "transform",
+    "from_s": 893238,
+    "until_s": 894037,
+    "zones": {
+      "0": "transform"
+    }
+  },
+  {
+    "day": 12,
+    "condition": "cloud",
+    "from_s": 1015655,
+    "until_s": 1016473,
+    "zones": {
+      "2": "cloud"
+    }
+  },
+  {
+    "day": 13,
+    "condition": "transform",
+    "from_s": 1080466,
+    "until_s": 1081160,
+    "zones": {
+      "3": "transform"
+    }
+  },
+  {
+    "day": 14,
+    "condition": "access",
+    "from_s": 1166841,
+    "until_s": 1167451,
+    "zones": {
+      "5": "access"
+    }
+  },
+  {
+    "day": 15,
+    "condition": "contract",
+    "from_s": 1238746,
+    "until_s": 1239320,
+    "zones": {
+      "0": "contract"
+    }
+  },
+  {
+    "day": 16,
+    "condition": "cloud",
+    "from_s": 1361328,
+    "until_s": 1361913,
+    "zones": {
+      "4": "cloud"
+    }
+  },
+  {
+    "day": 17,
+    "condition": "duplicate",
+    "from_s": 1411601,
+    "until_s": 1412321,
+    "zones": {
+      "6": "duplicate"
+    }
+  },
+  {
+    "day": 18,
+    "condition": "duplicate",
+    "from_s": 1534064,
+    "until_s": 1534748,
+    "zones": {
+      "6": "duplicate"
+    }
+  },
+  {
+    "day": 19,
+    "condition": "cloud",
+    "from_s": 1584497,
+    "until_s": 1585048,
+    "zones": {
+      "5": "cloud"
+    }
+  },
+  {
+    "day": 20,
+    "condition": "cpu",
+    "from_s": 1685210,
+    "until_s": 1686050,
+    "zones": {
+      "1": "cpu"
+    }
+  },
+  {
+    "day": 21,
+    "condition": "workers",
+    "from_s": 1771531,
+    "until_s": 1772121,
+    "zones": {
+      "1": "workers"
+    }
+  },
+  {
+    "day": 22,
+    "condition": "cpu",
+    "from_s": 1879654,
+    "until_s": 1880198,
+    "zones": {
+      "4": "cpu"
+    }
+  },
+  {
+    "day": 23,
+    "condition": "healthy",
+    "from_s": 1930170,
+    "until_s": 1930943,
+    "zones": {}
+  },
+  {
+    "day": 24,
+    "condition": "cpu",
+    "from_s": 2052545,
+    "until_s": 2053157,
+    "zones": {
+      "3": "cpu"
+    }
+  },
+  {
+    "day": 25,
+    "condition": "unknown",
+    "from_s": 2102851,
+    "until_s": 2103485,
+    "zones": {
+      "5": "unknown"
+    }
+  },
+  {
+    "day": 26,
+    "condition": "healthy",
+    "from_s": 2225367,
+    "until_s": 2225920,
+    "zones": {}
+  },
+  {
+    "day": 27,
+    "condition": "contract",
+    "from_s": 2289996,
+    "until_s": 2290687,
+    "zones": {
+      "2": "contract"
+    }
+  },
+  {
+    "day": 28,
+    "condition": "limit",
+    "from_s": 2376357,
+    "until_s": 2376921,
+    "zones": {
+      "4": "limit"
+    }
+  },
+  {
+    "day": 29,
+    "condition": "twin",
+    "from_s": 2448541,
+    "until_s": 2449390,
+    "zones": {
+      "6": "contract",
+      "0": "cpu"
+    }
+  },
+  {
+    "day": 30,
+    "condition": "limit",
+    "from_s": 2570814,
+    "until_s": 2571476,
+    "zones": {
+      "3": "limit"
+    }
+  },
+  {
+    "day": 31,
+    "condition": "contract",
+    "from_s": 2621251,
+    "until_s": 2622038,
+    "zones": {
+      "5": "contract"
+    }
+  },
+  {
+    "day": 32,
+    "condition": "workers",
+    "from_s": 2743737,
+    "until_s": 2744560,
+    "zones": {
+      "6": "workers"
+    }
+  },
+  {
+    "day": 33,
+    "condition": "workers",
+    "from_s": 2794136,
+    "until_s": 2794685,
+    "zones": {
+      "1": "workers"
+    }
+  },
+  {
+    "day": 34,
+    "condition": "missing",
+    "from_s": 2894759,
+    "until_s": 2895608,
+    "zones": {
+      "1": "missing"
+    }
+  },
+  {
+    "day": 35,
+    "condition": "unknown",
+    "from_s": 2981251,
+    "until_s": 2982011,
+    "zones": {
+      "3": "unknown"
+    }
+  },
+  {
+    "day": 36,
+    "condition": "rush",
+    "from_s": 3089204,
+    "until_s": 3089824,
+    "zones": {}
+  }
+]

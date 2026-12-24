@@ -1,0 +1,557 @@
+{
+  "day": 35,
+  "review": {
+    "headline": "849 confirmed payments without a QR ticket",
+    "observations": [
+      "849 confirmed payments without a QR ticket"
+    ],
+    "refs": [
+      "E2",
+      "E4"
+    ],
+    "findings": [
+      {
+        "stage": "Read QR data",
+        "zone": 3,
+        "reason": "We can locate the problem, but the records do not establish a single cause.",
+        "check": "Request an independent transaction trace and compare it with a working transaction.",
+        "refs": [
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "E10"
+        ],
+        "confidence": "Low"
+      }
+    ],
+    "withheld": null,
+    "decision": "Pending engineer review",
+    "applied": false,
+    "boundary": "The engineer decides what to do next. No change has been made."
+  },
+  "incident_id": "KG-035",
+  "signal": [
+    {
+      "station": 4,
+      "service": "qr_reader",
+      "time": "D35 12:10:00",
+      "breaches": 6
+    }
+  ],
+  "verdict": "Technical incident",
+  "priority": "High",
+  "confidence": "Low",
+  "priority_rule": "High at 10 affected stations, 100 paid issue failures or 100 waits over 60 s. Other breaches moderate. [E2\u2013E4]",
+  "impact": {
+    "attempts": 27777,
+    "distinct_attempts": 27777,
+    "active_devices": 2300,
+    "worst_wait_s": 23,
+    "mean_wait_s": 0.02,
+    "p95_s": 0,
+    "total_wait_s": 573,
+    "waited_over_60s": 0,
+    "unknown_payment": 0,
+    "paid_no_qr": 849,
+    "unverified_card": 0,
+    "review_inr": 29540,
+    "first_arrival": 2980800,
+    "long_service": 0,
+    "affected_attempts": 849,
+    "stations": 41,
+    "devices": 167,
+    "failed_or_uncertain": 849
+  },
+  "first_observed": "qr_reader",
+  "summary": "Unresolved at qr_reader [E4, E5, E6, E7, E8, E9, E10]",
+  "findings": [
+    {
+      "component": "qr_reader",
+      "zone": 3,
+      "onset": 2981252,
+      "attempts": 849,
+      "device_count": 167,
+      "station_count": 41,
+      "domain": "Unresolved",
+      "explanation": "The affected stage is observed. The underlying mechanism remains unresolved.",
+      "confidence": "Low",
+      "refs": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "sample_path": [
+        "interface",
+        "fare",
+        "payment",
+        "qr_writer",
+        "qr_reader"
+      ],
+      "downstream_risk": "Printing and synchronization",
+      "history": [
+        {
+          "after": "E5",
+          "states": {
+            "Schema": "open",
+            "Pipeline": "open",
+            "Transformation": "open",
+            "Cloud availability": "open",
+            "Access": "open",
+            "API quota": "open",
+            "Resource pressure": "open",
+            "Data quality": "open",
+            "Application": "open"
+          }
+        },
+        {
+          "after": "E6",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "open",
+            "Transformation": "contradicted",
+            "Cloud availability": "open",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "open",
+            "Data quality": "contradicted",
+            "Application": "open"
+          }
+        },
+        {
+          "after": "E7",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "contradicted",
+            "Transformation": "contradicted",
+            "Cloud availability": "contradicted",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "contradicted",
+            "Data quality": "contradicted",
+            "Application": "contradicted"
+          }
+        },
+        {
+          "after": "E8",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "contradicted",
+            "Transformation": "contradicted",
+            "Cloud availability": "contradicted",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "contradicted",
+            "Data quality": "contradicted",
+            "Application": "contradicted"
+          }
+        },
+        {
+          "after": "E9",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "contradicted",
+            "Transformation": "contradicted",
+            "Cloud availability": "contradicted",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "contradicted",
+            "Data quality": "contradicted",
+            "Application": "contradicted"
+          }
+        },
+        {
+          "after": "E10",
+          "states": {
+            "Schema": "contradicted",
+            "Pipeline": "contradicted",
+            "Transformation": "contradicted",
+            "Cloud availability": "contradicted",
+            "Access": "contradicted",
+            "API quota": "contradicted",
+            "Resource pressure": "contradicted",
+            "Data quality": "contradicted",
+            "Application": "contradicted"
+          }
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "Retrieve independent request traces or a component diff. Evidence has no unique complete explanation."
+  ],
+  "flags": [],
+  "trace": [
+    {
+      "ref": "E1",
+      "tool": "alerts",
+      "purpose": "Merge identical station, time and service alerts. Discard note contents.",
+      "result": {
+        "groups": 123,
+        "duplicates": 0,
+        "examples": [
+          {
+            "station": 4,
+            "service": "qr_reader",
+            "time": "D35 12:10:00",
+            "breaches": 6
+          },
+          {
+            "station": 11,
+            "service": "qr_reader",
+            "time": "D35 12:10:00",
+            "breaches": 10
+          },
+          {
+            "station": 18,
+            "service": "qr_reader",
+            "time": "D35 12:10:00",
+            "breaches": 2
+          },
+          {
+            "station": 32,
+            "service": "qr_reader",
+            "time": "D35 12:10:00",
+            "breaches": 1
+          },
+          {
+            "station": 39,
+            "service": "qr_reader",
+            "time": "D35 12:10:00",
+            "breaches": 5
+          }
+        ],
+        "notes_suppressed": 1
+      }
+    },
+    {
+      "ref": "E2",
+      "tool": "sessions",
+      "purpose": "Measure passenger burden and reconcile attempt statuses. Review value is not loss.",
+      "result": {
+        "attempts": 27777,
+        "distinct_attempts": 27777,
+        "active_devices": 2300,
+        "worst_wait_s": 23,
+        "mean_wait_s": 0.02,
+        "p95_s": 0,
+        "total_wait_s": 573,
+        "waited_over_60s": 0,
+        "unknown_payment": 0,
+        "paid_no_qr": 849,
+        "unverified_card": 0,
+        "review_inr": 29540,
+        "first_arrival": 2980800
+      }
+    },
+    {
+      "ref": "E3",
+      "tool": "queues",
+      "purpose": "Compare arrival bursts with a robust baseline and queue depth.",
+      "result": {
+        "baseline_median_s": 23.0,
+        "baseline_p95_s": 31,
+        "baseline_n": 3616,
+        "long_service_s": 47.0,
+        "long_service_count": 0,
+        "peak_per_min": 996,
+        "median_per_min": 923.5,
+        "top_queues": [
+          {
+            "station": 1,
+            "pool": "AVM",
+            "max_wait_s": 23,
+            "max_waiting": 2,
+            "arrivals": 16
+          },
+          {
+            "station": 74,
+            "pool": "AVM",
+            "max_wait_s": 22,
+            "max_waiting": 3,
+            "arrivals": 26
+          },
+          {
+            "station": 20,
+            "pool": "AVM",
+            "max_wait_s": 20,
+            "max_waiting": 1,
+            "arrivals": 16
+          },
+          {
+            "station": 278,
+            "pool": "AVM",
+            "max_wait_s": 15,
+            "max_waiting": 2,
+            "arrivals": 31
+          },
+          {
+            "station": 2,
+            "pool": "AVM",
+            "max_wait_s": 13,
+            "max_waiting": 2,
+            "arrivals": 22
+          }
+        ]
+      }
+    },
+    {
+      "ref": "E4",
+      "tool": "events",
+      "purpose": "Separate distinct error and latency clusters. Deduplicate attempts across stages.",
+      "result": {
+        "groups": 1,
+        "event_attempts": 27777,
+        "affected": 849,
+        "stations": 41,
+        "devices": 167,
+        "top_stations": [
+          {
+            "station": 95,
+            "attempts": 63
+          },
+          {
+            "station": 53,
+            "attempts": 60
+          },
+          {
+            "station": 137,
+            "attempts": 52
+          },
+          {
+            "station": 179,
+            "attempts": 45
+          },
+          {
+            "station": 263,
+            "attempts": 45
+          }
+        ]
+      }
+    },
+    {
+      "ref": "E5",
+      "tool": "peer_trace",
+      "purpose": "Trace an affected attempt and compare the same stage across zones.",
+      "result": {
+        "zone": 3,
+        "service": "qr_reader",
+        "first": 2981252,
+        "last": 2982011,
+        "attempts": 849,
+        "stations": 41,
+        "devices": 167,
+        "sample_tx": 944554,
+        "observed_path": [
+          {
+            "stage": "interface",
+            "seq": 1,
+            "ms": 272,
+            "observed": "ok"
+          },
+          {
+            "stage": "fare",
+            "seq": 2,
+            "ms": 312,
+            "observed": "ok"
+          },
+          {
+            "stage": "payment",
+            "seq": 3,
+            "ms": 362,
+            "observed": "ok"
+          },
+          {
+            "stage": "qr_writer",
+            "seq": 4,
+            "ms": 110,
+            "observed": "ok"
+          },
+          {
+            "stage": "qr_reader",
+            "seq": 5,
+            "ms": 60,
+            "observed": "rejected"
+          }
+        ],
+        "maximum_ms": 60,
+        "peers": [
+          {
+            "group": "affected zone",
+            "total": 1996,
+            "breaches": 849
+          },
+          {
+            "group": "other zones",
+            "total": 11853,
+            "breaches": 0
+          }
+        ],
+        "joins": {
+          "rows": 849,
+          "missing_receipts": 0,
+          "gateway_errors": 0,
+          "missing_checks": 0
+        }
+      }
+    },
+    {
+      "ref": "E6",
+      "tool": "audit",
+      "purpose": "Highest weighted coverage of open hypotheses",
+      "result": {
+        "zone": 3,
+        "service": "qr_reader",
+        "values": {
+          "denied_requests": 0,
+          "invalid_amounts": 0,
+          "rejected_rows": 0,
+          "repeated_ids": 0,
+          "throttles": 0
+        },
+        "excluded": 0,
+        "earliest": 2982101,
+        "latest": 2982101
+      }
+    },
+    {
+      "ref": "E7",
+      "tool": "execution",
+      "purpose": "Highest weighted coverage of open hypotheses",
+      "result": {
+        "zone": 3,
+        "service": "qr_reader",
+        "values": {
+          "exceptions": 0,
+          "idle_consumers": 0,
+          "scheduler_stalls": 0,
+          "upstream_503": 0
+        },
+        "excluded": 0,
+        "earliest": 2982101,
+        "latest": 2982101
+      }
+    },
+    {
+      "ref": "E8",
+      "tool": "config",
+      "purpose": "Fallback search after no complete match",
+      "result": {
+        "zone": 3,
+        "service": "qr_reader",
+        "values": {
+          "accepted_version": 1,
+          "applied_scale": 1,
+          "capacity_rps": 80,
+          "configured_workers": 4,
+          "emitted_version": 1,
+          "expected_scale": 1,
+          "expiry_s": 2984851,
+          "uniqueness_enabled": 1
+        },
+        "excluded": 0,
+        "earliest": 2981236,
+        "latest": 2981236
+      }
+    },
+    {
+      "ref": "E9",
+      "tool": "runtime",
+      "purpose": "Fallback search after no complete match",
+      "result": {
+        "zone": 3,
+        "service": "qr_reader",
+        "values": {
+          "backlog": 0,
+          "provider_error_pct": 0,
+          "requests_per_s": 32,
+          "utilization_pct": 54
+        },
+        "excluded": 0,
+        "earliest": 2982101,
+        "latest": 2982101
+      }
+    },
+    {
+      "ref": "E10",
+      "tool": "deploy",
+      "purpose": "Fallback search after no complete match",
+      "result": {
+        "zone": 3,
+        "service": "qr_reader",
+        "values": {
+          "failed_canaries": 0,
+          "new_build": 4,
+          "old_build": 4
+        },
+        "excluded": 0,
+        "earliest": 2981236,
+        "latest": 2981236
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "second": 2981236,
+      "time": "D35 12:07:16",
+      "event": "config snapshot",
+      "ref": "E8"
+    },
+    {
+      "second": 2981236,
+      "time": "D35 12:07:16",
+      "event": "deploy snapshot",
+      "ref": "E10"
+    },
+    {
+      "second": 2981252,
+      "time": "D35 12:07:32",
+      "event": "qr_reader first observed breach",
+      "ref": "E5"
+    },
+    {
+      "second": 2981400,
+      "time": "D35 12:10:00",
+      "event": "First grouped alert",
+      "ref": "E1"
+    },
+    {
+      "second": 2982101,
+      "time": "D35 12:21:41",
+      "event": "audit snapshot",
+      "ref": "E6"
+    },
+    {
+      "second": 2982101,
+      "time": "D35 12:21:41",
+      "event": "execution snapshot",
+      "ref": "E7"
+    },
+    {
+      "second": 2982101,
+      "time": "D35 12:21:41",
+      "event": "runtime snapshot",
+      "ref": "E9"
+    }
+  ],
+  "limitations": [
+    "Retrospective sampled interval. Timing and co-occurrence alone cannot establish physical cause.",
+    "Attempts are not unique passengers. Wait time includes normal congestion. Review value is not loss."
+  ],
+  "usage": {
+    "model": "KG symbolic search 2.0",
+    "model_attempts": 0,
+    "model_responses": 0,
+    "tokens": 0,
+    "strategy": "adaptive",
+    "local_plans": 5,
+    "ms": 147.55,
+    "tools": 10
+  }
+}

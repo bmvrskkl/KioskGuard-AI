@@ -1,60 +1,61 @@
 1
 00:00:00,000 --> 00:00:06,000
-A passenger pays but gets no ticket. We click Investigate.
+We investigate problems with ticket
+purchases and two kinds of card recharge.
 
 2
 00:00:06,000 --> 00:00:12,000
-Across 42 simulated stations, 653
-payments went through without a ticket.
+Why are people waiting? More people arrived
+at once. The software checks passed.
 
 3
-00:00:12,000 --> 00:00:18,000
-One zone failed 32% of the time at this step.
-The others had no failures here.
+00:00:12,000 --> 00:00:19,000
+At Station 17, one fewer recharge machine
+could grow the peak line from 27 to 35.
 
 4
-00:00:18,000 --> 00:00:24,000
-KioskGuard starts with nine possible
-causes. Each check narrows the list.
+00:00:19,000 --> 00:00:25,000
+Across 42 stations, 653 payments went through without a ticket.
 
 5
-00:00:24,000 --> 00:00:30,000
-The system rejected 653 ticket records after payment. Why?
+00:00:25,000 --> 00:00:31,000
+We start with nine possible causes.
+The records narrow them to one.
 
 6
-00:00:30,000 --> 00:00:36,000
-One program sent version 2 of the ticket.
-The next could only read version 1.
+00:00:31,000 --> 00:00:37,000
+One program sent ticket format 2.
+The next could only read format 1.
 
 7
-00:00:36,000 --> 00:00:41,000
+00:00:37,000 --> 00:00:42,000
 The format changed 19 seconds before the first recorded failure.
 
 8
-00:00:41,000 --> 00:00:45,000
-What if we hide the rejection records and run the same check?
+00:00:42,000 --> 00:00:48,000
+The same payments still need attention.
+Now we cannot confirm the cause.
 
 9
-00:00:45,000 --> 00:00:51,000
-We still know where tickets stopped. Now we cannot tell why.
+00:00:48,000 --> 00:00:55,000
+403 updates lack confirmation. Work is
+waiting, but no software workers are assigned.
 
 10
-00:00:51,000 --> 00:00:56,000
-Here, arrivals surged. People waited,
-but the software checks passed.
+00:00:55,000 --> 00:01:01,000
+Access expired. We cannot tell
+whether 313 payments went through.
 
 11
-00:00:56,000 --> 00:01:01,000
-Another alert appeared. This time
-the records showed no disruption.
+00:01:01,000 --> 00:01:06,000
+Here an alert appeared, but we found no matching disruption.
 
 12
-00:01:01,000 --> 00:01:08,000
-The engineer can check both ticket
-formats against the rejected records.
+00:01:06,000 --> 00:01:11,000
+We rank cases so engineers can see
+which ones need attention first.
 
 13
-00:01:08,000 --> 00:01:15,000
-KioskGuard reads the records and reports its findings.
-Only an engineer decides what to change.
+00:01:11,000 --> 00:01:15,000
+The engineer decides. KioskGuard changes nothing.
 

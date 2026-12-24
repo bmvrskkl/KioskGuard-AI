@@ -1,63 +1,96 @@
 # KioskGuard AI
 **Autonomous incident investigation for service continuity in distributed ticketing kiosks**
 
-Sowndhariya & Harshad · IIT Madras Shaastra – FedEx · Level 1 · Read-only simulation
+Sowndhariya & Harshad · IIT Madras Shaastra – FedEx · Level 1
 
-[Watch the 75-second demo](Demo.mp4) · [Read the subtitles](guide/Demo.srt) · [Explore 36 investigations](guide/reviews.md) · [Technical design](Design.pdf) · [Usage](USAGE.md) · [Credits](CREDITS.md)
+[Watch our 75-second demo](Demo.mp4) · [Subtitles](guide/Demo.srt) · [36 case reports](guide/reviews.md) · [Design](Design.pdf) · [Usage](USAGE.md) · [Credits and development disclosure](CREDITS.md)
 
-## The passenger paid. Where is the ticket?
+## Why we chose metro kiosks
 
-Imagine a commuter buying a metro ticket. The payment succeeds. The kiosk stays online. No ticket comes out. Should the passenger pay again? Is one printer broken? Could the same thing be happening across the network?
+At La Défense, Sowndhariya saw queues even though many commuters already had passes. People buying single tickets and people recharging passes still needed the machines. In Mumbai, she noticed slow responses after a tap. Even within her family, uncertainty about a failed payment made a staffed counter feel safer.
 
-KioskGuard helps the on-call engineer answer the technical questions. It follows a payment through the ticketing software, compares stations, checks competing causes and shows what still needs human review. It cannot charge a passenger, issue a refund or change a machine.
+That left us with a question. **When a queue starts growing, how can the engineer tell whether more people have arrived, a machine is slowing down, or a shared service has failed across stations?**
 
-![Case 15 shows the payment succeeded and the ticket data was rejected before printing](guide/payment.png)
+We want to help engineers protect ticketing and recharge services. We follow each transaction, compare stations and show what went wrong, how far it spread and which checks matter first. We leave every operational decision to a person.
 
-### Why this matters
+## Two machine types, three passenger journeys
 
-Sowndhariya saw queues around ticket machines at La Défense, where travellers bought single tickets and recharged passes. In Mumbai she noticed slow responses and reluctance to risk a failed payment. These observations inspired the project. All failures, times and monetary amounts here are simulated.
+![A ticket vending machine sells QR tickets. An add value machine supports smart card and National Common Mobility Card recharges. KioskGuard reads the shared service records.](guide/network.png)
 
-A long queue can mean a rush of arrivals, slow software or both. Conversely, a kiosk can take money without producing a ticket **even when nobody waits a minute**. Engineers need to check whether each transaction finished, alongside availability and queue length.
+We used [historical Delhi Metro equipment figures and public card guidance](CREDITS.md) to set the scale of our simulation. We generated the stations, traffic, software failures and records. Our diagram describes our model. Actual machine capabilities and service connections can vary.
 
-## Follow one investigation in the demo
-
-**KG-015** means KioskGuard case 15, one half-hour sample. **E** numbers identify evidence in [the exported report](outputs/15.json). A zone groups stations for comparison. A QR ticket carries a scannable code.
-
-| Video | Question | What the agent found |
+| What the passenger wants | What we follow | A case to try |
 |---|---|---|
-| 0:00 | What triggered the investigation? | Station 8 reported a problem reading ticket data at 08:10 on simulated day 15. |
-| 0:06 | How many transactions were affected? | Across 27,778 attempts, 653 had confirmed payments without a QR ticket. Errors involved 168 devices at 42 stations. |
-| 0:12 | Is it local or widespread? | At the ticket-reading step, 653 of 2,043 attempts failed in Zone 0 (32%). Other zones recorded 0 of 11,782 at that step. Only attempts reaching this step enter those denominators. |
-| 0:18 | Which causes still fit? | Nine possibilities remained after comparing zones. Audit records left five. Execution logs left one, still unproven. |
-| 0:24 | Did the ticket reach the printer? | The audit counted 653 rejected records. Sample 388904 stopped when the next service tried to read the ticket, before printing. |
-| 0:30 | Why was it rejected? | Settings showed that the sending service used format 2 and the receiving service accepted format 1. Engineers call this a schema mismatch. |
-| 0:36 | Did the timing fit? | The version changed at 08:05:31. The first recorded failure followed 19 seconds later. The alert came later still. Timing supports the diagnosis alongside the rejections and incompatible settings. |
+| Buy a QR ticket at a ticket vending machine (TVM) | Choose a fare → pay → create the ticket code → read it → print → sync | [Case 15](outputs/15.json) · 653 payments succeeded, but the ticket reader rejected the records. |
+| Recharge a metro smart card at an add value machine (AVM) | Read card → pay → write the balance → confirm the update → sync | [Case 21](outputs/21.json) · 403 updates lacked confirmation. Work was waiting with no software workers assigned. The balance needs verification. |
+| Recharge a National Common Mobility Card (NCMC) at an AVM | Read card → contact the issuer → write the balance → confirm the update → sync | [Case 1](outputs/01.json) · Access expired and the issuer denied requests. We cannot establish the outcome of 313 payments from these records. |
 
-![Time-ordered configuration change, first recorded failure and alert](guide/timing.png)
+We compare kiosks through their shared records. They do not control one another. Our scope ends at kiosk services. We do not simulate mobile ticket sales, gates, staffed counters, physical repairs or train operations.
 
-**Business impact.** ₹22,460 in payments needs reconciliation. Actual financial loss is unknown. The 653 attempts may include repeat customers. No wait exceeded 60 seconds in this case. The agent does not estimate missed trains or assume the passengers paid twice.
+<details>
+<summary>See the two recharge investigations on the dashboard</summary>
 
-**Engineer handoff.** Compare the format sent with the one the receiving service accepts. Check rejected records against the version history. The dashboard leaves the decision pending.
+![Metro smart-card update without confirmation](guide/smart-card.png)
 
-### Can the agent admit uncertainty?
+![NCMC issuer access failure](guide/ncmc.png)
 
-At **0:41**, select **Withhold audit** and click **Investigate** again. The payment and ticket records still show the disruption. Without the rejection records the agent cannot substantiate the cause. Urgency stays high while confidence falls to low. Restore **All evidence** afterwards.
+</details>
 
-![Same payment impact with an unresolved cause when audit records are withheld](guide/uncertain.png)
+## A queue can grow even when the software works
 
-At **0:51**, [case 2](outputs/02.json) shows 1,039 waits over a minute during a rush, with no observed software breach. At **0:56**, [case 23](outputs/23.json) shows an alert without matching disruption. At **1:01**, the demo returns to the engineer's review. The video uses timed captures from the working application, with close-ups and subtitles.
+In [Case 2](outputs/02.json), 1,039 attempts across the network involved waits over a minute. We saw a surge in arrivals and no matching technical failure. Before escalating to the software team, we wanted to know how much spare capacity one station had.
 
-## What happens inside a kiosk?
+![Passenger impact at Station 17, with the estimated effect of one fewer recharge machine](guide/queue.png)
 
-| Journey | Recorded steps in a successful attempt | What could go wrong? |
-|---|---|---|
-| Single ticket | Screen → fare → payment → create QR data → read QR data → print → sync | The payment succeeds but a record is rejected before printing. |
-| Metro smart card (CSC) | Screen → read card → payment → write balance → acknowledge update → sync | The balance update lacks confirmation. The final balance needs verification. |
-| National Common Mobility Card (NCMC) | Screen → read card → issuer → write balance → acknowledge update → sync | The issuing service may deny, delay or limit requests. A missing response leaves the debit uncertain. |
+At Station 17 all five recharge machines completed transactions. We replayed the same arrivals and service times with fewer machines available.
 
-The simulation covers kiosk transactions. Mobile ticket sales, staffed counters, gates, train operations and physical repairs are outside its scope. Peer comparisons use central records. Kiosks do not control one another.
+| Available recharge machines | Peak number waiting | Interpretation |
+|---|---:|---|
+| 5 | 27 | Baseline in the simulation |
+| 4 | 35 | One fewer machine |
+| 3 | 43 | Two fewer machines |
 
-## How the investigator chooses its next check
+This helps an engineer and station staff discuss where extra assistance may be needed. We never took a machine offline. The [queue replay](capacity.py) holds demand fixed. It cannot predict who would switch queues or leave.
+
+## A short queue can hide a serious failure
+
+In **Case 15**, nobody waited longer than a minute. Yet 653 confirmed payments had no corresponding ticket. This is why we check completed transactions as well as waiting times.
+
+![What happened in Case 15 on the simplified dashboard](guide/payment.png)
+
+| Our question | What we found |
+|---|---|
+| Where did we start? | Station 8 raised an alert at 08:10. We examined 27,778 attempts in the same half hour. |
+| How far did it spread? | 168 devices at 42 stations showed errors. At the same ticket-reading step, 653 of 2,043 attempts failed in one station group (32%). Other groups recorded zero failures in 11,782 attempts. |
+| Could the printer be responsible? | In sample 388904, payment succeeded and the ticket code was created. The receiving service rejected the data before the print step. |
+| What narrowed the search? | Audit records left five of nine possible causes. Execution logs left one. We checked the settings to see whether that explanation held up. |
+| What was incompatible? | The sender used ticket format 2. The receiving software accepted format 1. The audit recorded 653 rejections. |
+| Did the timing fit? | The version changed at 08:05:31. The first recorded failure followed at 08:05:50. The later alert alone would have missed the start. |
+
+![The timeline for the ticket data change and first recorded failure](guide/timing.png)
+
+We flagged **₹22,460 for reconciliation**. We cannot infer actual loss or the number of unique passengers. An engineer can compare the rejected records with the change history before deciding what to do.
+
+### What happens if evidence is missing?
+
+Choose **Case 15 → Hide audit records → Investigate**. We still see the disruption and keep the priority high. Without the rejected records, we lower confidence and leave the cause unresolved. Restore **All evidence** after the test.
+
+![The same incident with low confidence after hiding the audit records](guide/uncertain.png)
+
+### Watch the investigation
+
+| Time | What we demonstrate |
+|---|---|
+| 0:00–0:19 | Our three services, a passenger rush and a station with one fewer machine |
+| 0:19–0:48 | A ticket failure, competing causes, settings, timing and missing evidence |
+| 0:48–1:01 | A stalled smart-card update and an issuer access failure |
+| 1:01–1:15 | A false alarm, priority across cases and the engineer's decision |
+
+We recorded the working local dashboard and held individual screens for readability. The demonstration uses synthetic evidence. The app has no controls to issue refunds, alter balances or change kiosk settings.
+
+## How we investigate an alert
+
+The dashboard calls the fifteenth sample **Case 15**. In its [downloadable report](outputs/15.json), **KG-015** identifies the same sample and **E** numbers identify the supporting records.
 
 1. **Observe.** Group alerts in the selected interval. Compare arrivals and waits with payment, fulfilment and stage records.
 2. **Locate.** Group affected attempts by stage and zone. Trace a sample transaction and compare the same step elsewhere. [Case 4](outputs/04.json) contains two concurrent problems.
@@ -65,7 +98,7 @@ The simulation covers kiosk transactions. Mobile ticket sales, staffed counters,
 4. **Diagnose.** Require the relevant checks to agree. Inspect change history and order the events. Leave the cause unresolved when evidence is incomplete or conflicting.
 5. **Hand off.** Report urgency, confidence, affected transactions and suggested checks. Save a local copy for human review. No changes are executed.
 
-The default agent uses **symbolic reasoning**. It applies explicit rules to measured values and adapts which records it reads next. The case number selects data. It does not supply the answer. No generative model or API key is required for this path. See [investigation logic](agent.py), [optional planner](planner.py) and [report formatting](review.py).
+We use **symbolic reasoning**. It applies explicit rules to measured values and adapts which records it reads next. The case number selects data. It does not supply the answer. No generative model or API key is required for this path. See [investigation logic](agent.py), [optional planner](planner.py) and [report formatting](review.py).
 
 ### Nine possible causes and the evidence required
 
@@ -83,13 +116,13 @@ The default agent uses **symbolic reasoning**. It applies explicit rules to meas
 
 ### How to read the dashboard
 
-**Diagnosis** gives the finding. **Hypotheses** shows how the possible causes narrowed. **Evidence** opens the measurements. **Timeline** orders events. **Passenger impact** counts affected attempts and waits. **Priority queue** helps triage cases. **Usage** reports the work performed.
+**What happened?** gives the finding. **Possible causes** shows how the possible causes narrowed. **Evidence** opens the measurements. **Timeline** orders events. **Passenger impact** counts affected attempts and waits. **All cases** helps triage cases. **How it ran** reports the work performed.
 
 High urgency can follow from 10 affected stations, 100 paid issuance failures or 100 waits over a minute. Confidence describes the strength of the explanation. It is a qualitative label, not a probability.
 
 ## Scale and evaluation
 
-The [synthetic generator](generate.py) creates 288 stations, 1,170 ticket machines and 1,130 recharge machines. The main run contains one million attempts, 6,467,540 stage events and 3,951 alerts across 36 sampled half-hours. [Historical sources and simulation assumptions](CREDITS.md) explain the scale.
+We use our [synthetic generator](generate.py) to model 288 stations, 1,170 ticket machines and 1,130 recharge machines. The main run contains one million attempts, 6,467,540 stage events and 3,951 alerts across 36 sampled half-hours. [Historical sources and simulation assumptions](CREDITS.md) explain the scale.
 
 | Experiment | Adaptive investigation | Full sweep |
 |---|---:|---:|
@@ -113,7 +146,7 @@ The adaptive policy used **56 fewer reads (15.7%)**. A read may involve several 
 ## Run it yourself
 
 ### 1. Review immediately
-Download and extract the repository. Open **KioskGuard.html** locally in a modern browser. This offline view replays the 36 exported investigations and does not need a server. Select KG-015, inspect Hypotheses, then expand E5, E6 and E8 under Evidence. Compare KG-002, a queue surge with healthy recorded services. Save report exports a local review copy.
+Download and extract the repository. Open **KioskGuard.html** locally in a modern browser. This offline view replays the 36 exported investigations and does not need a server. Select Case 15, inspect Possible causes, then open Evidence. Compare Case 2, a queue surge with healthy recorded services. Download report exports a local review copy.
 
 ### 2. Run the real agent
 From the extracted repository root, with [uv](https://docs.astral.sh/uv/) installed, run:
@@ -133,7 +166,7 @@ uv run --with-requirements requirements.txt agent.py 15 --db inputs/example.duck
 If uv is unavailable, use a Python 3.12 virtual environment, install requirements.txt with pip and run python start.py. Linux with CPython 3.12 and DuckDB 1.4.4 was used for testing. Mac and Windows execution were not independently verified.
 
 ### 3. Challenge the diagnosis
-- KG-015 • 653 paid attempts without QR issuance. The producer and reader disagree. E6 shows invalid records. Select Withhold audit and Investigate again. The diagnosis should become unresolved. Restore all evidence before the next run.
+- KG-015 • 653 paid attempts without QR issuance. The producer and reader disagree. E6 shows invalid records. Select Hide audit records and Investigate again. The diagnosis should become unresolved. Restore all evidence before the next run.
 - KG-002 • 1,039 waits longer than a minute. Compare arrivals and stage observations before blaming a machine.
 - KG-004 • two simultaneous mechanisms in different zones.
 - KG-023 • unsupported alert, no observed service breach.
